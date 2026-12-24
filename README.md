@@ -10,7 +10,7 @@ Site: https://mendosrecords.vercel.app
 
 ## Canlı bilgiyi açma (bir kez)
 1. Vercel'de projeyi aç: **Storage > Create > Blob**. Erişimi **Private** seç ve projeye bağla.
-2. **Settings > Environment Variables**: adı `VERI_ANAHTARI`, değeri en az 32 karakterlik rastgele bir yazı. Aynısı sunucuda da durur, depoya yazma.
+2. Sunucudaki `kur.sh` ilk çalışmada bir anahtar çifti oluşturur ve açık anahtarı yazar. Onu `acik-anahtar.js` dosyasına koy. Gizli anahtar sunucudan çıkmaz. Açık anahtar gizli değildir, onunla yalnızca imza kontrol edilir.
 3. **Deployments** bölümünden **Redeploy** de.
 
 ## Soru botunu Nemotron'a bağlama (bir kez)

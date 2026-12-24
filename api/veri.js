@@ -1,16 +1,24 @@
 import { put } from '@vercel/blob';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { verify } from 'node:crypto';
+import { ACIK_ANAHTAR } from '../acik-anahtar.js';
 
-const ozet = (s) => createHash('sha256').update(s).digest();
 const cevap = (veri, status = 200) => Response.json(veri, { status, headers: { 'Cache-Control': 'no-store' } });
 
-// Sunucu, ajansın özetini buraya gönderir. Anahtarı bilmeyen yazamaz.
+// Sunucu özeti kendi gizli anahtarıyla imzalar. Site yalnızca açık anahtarı bilir, imzası tutmayan yazamaz.
+function imzaTamam(request, ham) {
+  const zaman = request.headers.get('x-zaman') || '';
+  if (!/^\d{10}$/.test(zaman) || Math.abs(Date.now() / 1000 - zaman) > 300) return false;
+  try {
+    return verify(null, Buffer.from(`${zaman}.${ham}`), ACIK_ANAHTAR, Buffer.from(request.headers.get('x-imza') || '', 'base64'));
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request) {
-  const anahtar = process.env.VERI_ANAHTARI || '';
-  if (anahtar.length < 32) return cevap({ hata: 'VERI_ANAHTARI eksik veya 32 karakterden kısa' }, 500);
-  if (!timingSafeEqual(ozet(request.headers.get('authorization') || ''), ozet(`Bearer ${anahtar}`))) return cevap({ hata: 'yetki yok' }, 401);
   const ham = await request.text();
   if (ham.length > 500_000) return cevap({ hata: 'çok büyük' }, 413);
+  if (!imzaTamam(request, ham)) return cevap({ hata: 'yetki yok' }, 401);
   try {
     const d = JSON.parse(ham);
     if (![d.ajanlar, d.videolar, d.isler].every(Array.isArray)) throw new Error();
