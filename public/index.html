@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mendos Records</title>
+<meta name="description" content="Mendos Records ajansında bugün kim çalışıyor, ne yayınlandı, ne yapıldı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06181b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="panel.webmanifest">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="panel" hidden>
+  <header>
+    <svg id="deniz" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 300"></svg>
+    <div class="ust"><strong>Mendos Records</strong></div>
+    <h1 id="baslik"></h1>
+    <p id="guncel" role="status"></p>
+    <nav><a href="#ajanlar">Ajanlar</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a></nav>
+  </header>
+  <main>
+    <section id="ajanlar"><h2>Ajanlar</h2><ol id="ajan-liste"></ol></section>
+    <section id="yayinlar"><h2>Yayınlar</h2><p id="yayin-ozet"></p><ul id="yayin-liste"></ul><div id="plan"><h3>Sıradaki videolar</h3><ol id="plan-liste"></ol></div></section>
+    <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
+  </main>
+</div>
+<p id="yukleniyor">Yükleniyor…</p>
+<noscript>Panelin çalışması için JavaScript açık olmalı.</noscript>
+<script src="panel.js"></script>
+</body>
+</html>

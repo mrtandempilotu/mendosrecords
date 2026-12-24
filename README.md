@@ -1,0 +1,18 @@
+# Mendos Records
+
+Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese açık sayfa.
+
+## Vercel'e alma
+1. Bu klasördeki her şeyi GitHub deposuna yükle.
+2. Vercel'de **Add New > Project** ile depoyu seç, ayarlara dokunmadan **Deploy** de. Sayfa hemen açılır ve hazırlık bilgisini gösterir.
+
+## Canlı bilgiyi açma (bir kez)
+1. Vercel'de projeyi aç: **Storage > Create > Blob**. Erişimi **Private** seç ve projeye bağla.
+2. **Settings > Environment Variables**: adı `VERI_ANAHTARI`, değeri en az 32 karakterlik rastgele bir yazı. Aynısı sunucuda da durur, depoya yazma.
+3. **Deployments** bölümünden **Redeploy** de.
+
+## Bilmen gerekenler
+- Sayfayı herkes görebilir. Sunucu buraya yalnızca özet gönderir: ajanın durumu, yayınlanan videolar, planlanan tarihler, yapılan işin adı. Taslak metin, rapor, iletişim bilgisi ve anahtar gelmez.
+- Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
+- Arama motorlarına kapalıdır. Google'da çıksın istersen `vercel.json` içindeki `X-Robots-Tag` satırını ve `public/index.html` içindeki `robots` satırını sil.
+- `public/ilk.json`, canlı bilgi gelene kadar gösterilen başlangıç bilgisidir.
