@@ -2,6 +2,8 @@
 
 Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese açık sayfa.
 
+Site: https://mendosrecords.vercel.app
+
 ## Vercel'e alma
 1. Bu klasördeki her şeyi GitHub deposuna yükle.
 2. Vercel'de **Add New > Project** ile depoyu seç, ayarlara dokunmadan **Deploy** de. Sayfa hemen açılır ve hazırlık bilgisini gösterir.
