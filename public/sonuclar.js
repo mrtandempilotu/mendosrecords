@@ -1,4 +1,4 @@
-// Ortaklara özel sonuçlar. Giriş e-postaya gelen kodla yapılır, oturum çerezini tarayıcı tutar.
+// Ortaklara özel sonuçlar. Giriş kişiye özel linkle yapılır, oturum çerezini tarayıcı tutar.
 {
   const $ = (id) => document.getElementById(id);
   const { el, gun } = globalThis.MENDOS;
@@ -79,33 +79,28 @@
     return false;
   }
 
-  const F = $('giris-form'), kodda = () => !$('giris-kod').hidden;
-  const adim = (kod) => {
-    $('giris-kod').hidden = !kod; $('giris-adres').hidden = kod; $('giris-geri').hidden = !kod;
-    F.kod.required = kod; F.kod.value = ''; $('giris-gonder').textContent = kod ? 'Giriş yap' : 'Kod gönder';
-    (kod ? F.kod : F.eposta).focus();
-  };
-  const HATA = { 400: 'Yazdığını kontrol et.', 401: 'Kod yanlış veya süresi geçmiş. Yeni kod isteyebilirsin.', 429: 'Çok hızlı denedin. Bir dakika bekle.', 503: 'Kod maili henüz bağlı değil, bu yüzden şu an kod gelmez. Mail kutuna bakmana gerek yok.' };
-  F.addEventListener('submit', async (o) => {
-    o.preventDefault();
-    const eposta = F.eposta.value.trim(), g = kodda() ? { eposta, kod: F.kod.value } : { eposta };
-    $('giris-gonder').disabled = true; $('giris-not').textContent = '';
+  const bolumeIn = () => $('sonuclar').scrollIntoView();
+  const HATA = { 400: 'Link eksik kopyalanmış. Linkin tamamını aç.', 401: 'Bu link geçersiz veya iptal edilmiş. Yeni link iste.', 429: 'Çok hızlı denendi. Bir dakika bekleyip linki yeniden aç.' };
+  // Anahtar adresin # bölümünde durur, tarayıcı o bölümü sunucuya veya başka siteye göndermez. Okununca adresten de silinir.
+  async function linkleGir() {
+    const anahtar = location.hash.match(/^#giris=(.*)$/)?.[1];
+    if (anahtar === undefined) return false;
+    history.replaceState(null, '', location.pathname + '#sonuclar');
+    $('giris-not').textContent = 'Giriş yapılıyor…';
     try {
-      const r = await fetch('api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(g) });
-      if (!r.ok) $('giris-not').textContent = HATA[r.status] || 'Şu an olmuyor. Biraz sonra tekrar dene.';
-      else if (g.kod === undefined) { adim(true); $('giris-not').textContent = `${eposta} listede varsa kod birazdan gelir. Gelmezse spam klasörüne bak.`; }
-      else if (await getir()) adimSifirla();
-    } catch { $('giris-not').textContent = 'Bağlantı yok. Tekrar dene.'; }
-    $('giris-gonder').disabled = false;
-  });
-  const adimSifirla = () => { $('giris-kod').hidden = true; $('giris-adres').hidden = false; $('giris-geri').hidden = true; F.kod.required = false; F.reset(); $('giris-gonder').textContent = 'Kod gönder'; $('giris-not').textContent = ''; };
-  $('giris-geri').addEventListener('click', () => { $('giris-not').textContent = ''; adim(false); });
+      const r = await fetch('api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ anahtar }) });
+      $('giris-not').textContent = r.ok ? '' : HATA[r.status] || 'Şu an olmuyor. Biraz sonra linki yeniden aç.';
+      if (r.ok) await getir();
+    } catch { $('giris-not').textContent = 'Bağlantı yok. Linki yeniden aç.'; }
+    if (!$('panel').hidden) bolumeIn();
+    return true;
+  }
   $('cikis').addEventListener('click', async () => { try { await fetch('api/giris', { method: 'DELETE' }); ekran(false); } catch { /* bağlantı yoksa oturum açık kalır */ } });
 
-  $('ust-giris').addEventListener('click', () => { if (!$('giris').hidden) setTimeout(() => (kodda() ? F.kod : F.eposta).focus({ preventScroll: true }), 600); });
   // Sayfa hazır olunca görünür olduğu için linkteki bölüme burada inilir.
-  if (location.hash === '#sonuclar') new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(() => $('sonuclar').scrollIntoView(), 300); } }).observe($('panel'), { attributes: true });
+  if (/^#(sonuclar|giris=)/.test(location.hash)) new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(bolumeIn, 300); } }).observe($('panel'), { attributes: true });
+  addEventListener('hashchange', linkleGir);
 
   // Hiç giriş yapmamış ziyaretçi için sunucuya boşuna sorulmaz.
-  if (hatirla.get()) getir();
+  linkleGir().then((link) => { if (!link && hatirla.get()) getir(); });
 }

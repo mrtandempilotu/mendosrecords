@@ -120,13 +120,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 #daha{background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px;margin-top:8px}
 
 #giris{max-width:560px}#giris h3{font-size:24px;font-weight:800;margin:0 0 8px}
-#giris-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:end}
-#giris-form label{flex:1 1 260px;font-weight:650}
-#giris-form input{display:block;width:100%;margin-top:6px;font:inherit;min-height:48px;padding:0 14px;border:1px solid #66666f;border-radius:4px;background:#000;color:var(--ak)}
-#giris-kod input{font-size:22px;font-weight:700;letter-spacing:.2em}
-#giris-gonder{min-height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--cue);color:#1c0a00;font-weight:750}
-#giris-geri,#cikis{min-height:48px;background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px}
-#giris-form button:disabled{opacity:.5;cursor:default}
+#cikis{min-height:48px;background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px}
 #giris-not{margin-top:14px;min-height:1.5em;font-weight:600}
 #sonuc-liste h3.grup{font-size:24px;font-weight:800;margin:36px 0 10px}#sonuc-liste>:first-child{margin-top:0}
 .bulunan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}

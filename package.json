@@ -7,8 +7,6 @@
     "node": "22.x"
   },
   "dependencies": {
-    "@vercel/blob": "2.9.0",
-    "@vercel/functions": "4.0.8",
-    "nodemailer": "11.1.0"
+    "@vercel/blob": "2.9.0"
   }
 }
