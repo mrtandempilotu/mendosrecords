@@ -174,11 +174,36 @@
     if (degisti) ciz(); else yasYaz();
   }
 
+  // Çıkan parçalar public/parcalar.json dosyasından gelir. Yeni parça çıkınca oraya bir satır eklenir.
+  async function parcalar() {
+    const p = await cek('parcalar.json');
+    $('parcalar').hidden = !Array.isArray(p) || !p.length;
+    if ($('parcalar').hidden) return;
+    $('parca-liste').replaceChildren(...p.map((x) => {
+      const kapak = el('div', 'zarf-kapak', el('span', '', x.ad)); // kapak resmi yüklenmezse adı görünür
+      if (/^#[0-9a-f]{6}$/i.test(x.renk)) kapak.style.backgroundColor = x.renk;
+      if (/^https:\/\/i\.scdn\.co\//.test(x.kapak)) {
+        const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.width = img.height = 300;
+        img.addEventListener('error', () => img.remove());
+        img.src = x.kapak; kapak.append(img);
+      }
+      const yas = (Date.now() - tarihten(x.tarih)) / 864e5;
+      const a = el('a', '', el('div', 'zarf', el('div', 'disk'), kapak),
+        el('h3', '', x.ad), el('p', 'ne', x.kim),
+        el('p', yas < 30 ? 'cikis yeni' : 'cikis', yas < 30 ? 'Yeni çıktı' : new Intl.DateTimeFormat('tr', { timeZone: TZ, month: 'long', year: 'numeric' }).format(tarihten(x.tarih))),
+        el('p', 'dinle', "Spotify'da dinle"));
+      if (/^https:\/\/open\.spotify\.com\//.test(x.link)) a.href = x.link;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      return el('li', '', a);
+    }));
+  }
+
   $('daha').addEventListener('click', () => { hepsi = true; ciz(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) yenile(); });
   setInterval(() => { if (!document.hidden) yenile(); }, 5 * 60e3);
 
   pikap();
   dalga();
+  parcalar();
   yenile();
 }

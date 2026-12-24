@@ -16,3 +16,6 @@ Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
 - Arama motorlarına kapalıdır. Google'da çıksın istersen `vercel.json` içindeki `X-Robots-Tag` satırını ve `public/index.html` içindeki `robots` satırını sil.
 - `public/ilk.json`, canlı bilgi gelene kadar gösterilen başlangıç bilgisidir.
+
+## Yeni parça ekleme
+`public/parcalar.json` dosyasına bir satır ekle: ad, sanatçı, tarih, Spotify linki ve kapak adresi. En yeni parça en üstte durur.
