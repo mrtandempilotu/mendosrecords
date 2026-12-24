@@ -91,7 +91,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 #parca-liste a{display:block;text-decoration:none}
 .zarf{position:relative;margin:0 14% 14px 0}
 .zarf-kapak{position:relative;aspect-ratio:1;border-radius:3px;overflow:hidden}
-.zarf-kapak span{position:absolute;inset:auto 10px 10px;font-weight:850;font-stretch:125%;font-size:20px;line-height:1.05}
+.zarf-kapak span{position:absolute;inset:auto 10px 10px;font-weight:850;font-stretch:110%;font-size:17px;line-height:1.1}
 .zarf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .disk{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle,var(--gece) 0 3%,var(--cue) 3.5% 17%,#000 17.5% 30%,#26262b 30.5% 31%,#000 31.5% 44%,#26262b 44.5% 45%,#000 45.5% 57%,#26262b 57.5% 58%,#000 58.5% 67%,#3a3a42 67.5%);transform:translateX(15%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #parca-liste a:hover .disk,#parca-liste a:focus-visible .disk{transform:translateX(27%) rotate(140deg)}
