@@ -85,7 +85,7 @@
     F.kod.required = kod; F.kod.value = ''; $('giris-gonder').textContent = kod ? 'Giriş yap' : 'Kod gönder';
     (kod ? F.kod : F.eposta).focus();
   };
-  const HATA = { 400: 'Yazdığını kontrol et.', 401: 'Kod yanlış veya süresi geçmiş. Yeni kod isteyebilirsin.', 429: 'Çok hızlı denedin. Bir dakika bekle.', 503: 'Mail gönderimi henüz açılmadı.' };
+  const HATA = { 400: 'Yazdığını kontrol et.', 401: 'Kod yanlış veya süresi geçmiş. Yeni kod isteyebilirsin.', 429: 'Çok hızlı denedin. Bir dakika bekle.', 503: 'Kod maili henüz bağlı değil, bu yüzden şu an kod gelmez. Mail kutuna bakmana gerek yok.' };
   F.addEventListener('submit', async (o) => {
     o.preventDefault();
     const eposta = F.eposta.value.trim(), g = kodda() ? { eposta, kod: F.kod.value } : { eposta };
