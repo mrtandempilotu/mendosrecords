@@ -4,7 +4,7 @@
    "ad": "Trend Araştırmacısı",
    "ne": "Teknoda bu hafta ne tutuyor, ona bakar.",
    "gun": "Pzt",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -13,7 +13,7 @@
    "ad": "Instagram Uzmanı",
    "ne": "Reels fikirlerini ve metinlerini yazar.",
    "gun": "Sal",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -22,7 +22,7 @@
    "ad": "TikTok Uzmanı",
    "ne": "TikTok fikirlerini ve metinlerini yazar.",
    "gun": "Çar",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -31,7 +31,7 @@
    "ad": "YouTube Uzmanı",
    "ne": "Shorts başlıklarını ve açıklamaları yazar.",
    "gun": "Çar",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -40,7 +40,7 @@
    "ad": "DJ Menajeri",
    "ne": "Üç ortağın DJ profilini hazırlar, mekân arar.",
    "gun": "Per",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -49,7 +49,7 @@
    "ad": "Basın Sorumlusu",
    "ne": "Parçaları çalabilecek DJ, liste ve radyoları bulur.",
    "gun": "Cum",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -58,7 +58,7 @@
    "ad": "Menajer",
    "ne": "Haftanın videolarını onaya hazırlar.",
    "gun": "Cmt",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -67,7 +67,7 @@
    "ad": "Analist",
    "ne": "Sayılara bakar, haftaya tek öneri verir.",
    "gun": "Paz",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -76,7 +76,7 @@
    "ad": "Spotify ve Apple Music Uzmanı",
    "ne": "Profili, çıkışları ve liste başvurularını izler.",
    "gun": "Ayın 1'i",
-   "durum": "kurulmadi",
+   "durum": "bekliyor",
    "not": "",
    "son": null,
    "sonraki": null
@@ -132,6 +132,11 @@
  "isler": [
   {
    "tarih": "2026-12-24",
+   "kim": "Basın Sorumlusu",
+   "baslik": "Parçalarımızı çalabilecek DJ ve listeleri araştırdı."
+  },
+  {
+   "tarih": "2026-12-24",
    "kim": "Claude",
    "baslik": "Label stratejisi yazıldı."
   },
@@ -151,5 +156,5 @@
    "baslik": "9 ajan ve haftalık çalışma takvimi hazırlandı."
   }
  ],
- "guncel": "2026-12-24T11:54:34+03:00"
+ "guncel": "2026-12-24T12:20:00+03:00"
 }

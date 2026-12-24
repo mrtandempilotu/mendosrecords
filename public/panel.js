@@ -43,6 +43,7 @@
 
   function baslik(d) {
     const a = d.ajanlar;
+    if (!canli) return `${a.length} ajan göreve hazır`;
     const c = a.filter((x) => x.durum === 'calisiyor').map((x) => x.ad);
     if (c.length) return `${c.join(' ve ')} şu an çalışıyor`;
     const h = a.filter((x) => x.durum === 'hata' || x.durum === 'gecikti').map((x) => x.ad);
