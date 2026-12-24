@@ -34,8 +34,17 @@
     <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
   </main>
 </div>
+<button id="bot-ac" type="button" aria-expanded="false" aria-controls="bot"><span class="minik" aria-hidden="true"></span>Bota sor</button>
+<div id="bot" role="dialog" aria-label="Mendos botu" hidden>
+  <div class="bot-ust"><span class="minik" aria-hidden="true"></span><strong>Mendos botu</strong><button id="bot-kapat" type="button">Kapat</button></div>
+  <div id="bot-akis" role="log" aria-live="polite" tabindex="0"></div>
+  <div id="bot-hazir"><button type="button">Ne durumdayız?</button><button type="button">Son çıkan parça ne?</button><button type="button">Sırada ne var?</button><button type="button">Ne yayınladık?</button></div>
+  <form id="bot-form"><input id="bot-soru" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Sorunu yaz" placeholder="Sorunu yaz"><button>Sor</button></form>
+  <p class="bot-not">Yazdığın soru bir yapay zekâ servisine gider. Kişisel bilgi yazma.</p>
+</div>
 <p id="yukleniyor">Yükleniyor…</p>
 <noscript>Panelin çalışması için JavaScript açık olmalı.</noscript>
 <script src="panel.js"></script>
+<script src="bot.js"></script>
 </body>
 </html>

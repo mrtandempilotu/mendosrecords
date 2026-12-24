@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
+  "functions": { "api/sor.js": { "maxDuration": 30, "includeFiles": "public/*.json" } },
   "headers": [
     {
       "source": "/(.*)",

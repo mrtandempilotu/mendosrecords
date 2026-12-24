@@ -11,6 +11,13 @@ Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese
 2. **Settings > Environment Variables**: adı `VERI_ANAHTARI`, değeri en az 32 karakterlik rastgele bir yazı. Aynısı sunucuda da durur, depoya yazma.
 3. **Deployments** bölümünden **Redeploy** de.
 
+## Soru botunu Nemotron'a bağlama (bir kez)
+1. [openrouter.ai/keys](https://openrouter.ai/keys) sayfasında bu site için ayrı bir anahtar oluştur.
+2. Vercel'de **Settings > Environment Variables**: adı `OPENROUTER_API_KEY`, değeri bu anahtar. Depoya yazma.
+3. **Redeploy** de.
+
+Bot yalnızca ücretsiz Nemotron modellerini kullanır. Ücretsiz günlük hak OpenRouter hesabının tamamı için ortaktır, bu yüzden hakkın yarısı bitince bot yapay zekâyı bırakır ve yerleşik cevaplarla devam eder. Anahtar yokken de böyle çalışır.
+
 ## Bilmen gerekenler
 - Sayfayı herkes görebilir. Sunucu buraya yalnızca özet gönderir: ajanın durumu, yayınlanan videolar, planlanan tarihler, yapılan işin adı. Taslak metin, rapor, iletişim bilgisi ve anahtar gelmez.
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.

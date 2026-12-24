@@ -31,6 +31,7 @@
   // Ekranda görünmeyen kartların animasyonu durur, telefonun pili yorulmaz.
   const gozcu = new IntersectionObserver((k) => k.forEach((x) => x.target.classList.toggle('gorunur', x.isIntersecting)), { rootMargin: '80px' });
 
+  let parcaListe = [];
   let veri = null, canli = false, hepsi = false;
 
   const tekrar = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -179,6 +180,7 @@
     const p = await cek('parcalar.json');
     $('parcalar').hidden = !Array.isArray(p) || !p.length;
     if ($('parcalar').hidden) return;
+    parcaListe = p;
     $('parca-liste').replaceChildren(...p.map((x) => {
       const kapak = el('div', 'zarf-kapak', el('span', '', x.ad)); // kapak resmi yüklenmezse adı görünür
       if (/^#[0-9a-f]{6}$/i.test(x.renk)) kapak.style.backgroundColor = x.renk;
@@ -201,6 +203,9 @@
   $('daha').addEventListener('click', () => { hepsi = true; ciz(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) yenile(); });
   setInterval(() => { if (!document.hidden) yenile(); }, 5 * 60e3);
+
+  // bot.js bu bilgileri okur.
+  globalThis.MENDOS = { el, an, site: SITE, veri: () => veri, canli: () => canli, parcalar: () => parcaListe, gun: (s) => gunAy(tarihten(s)) };
 
   pikap();
   dalga();
