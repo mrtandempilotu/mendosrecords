@@ -34,6 +34,10 @@ const gun = (t) => new Date(t).toLocaleDateString('tr-TR', { timeZone: 'Europe/I
 const saatli = (t) => `${gun(t)} ${new Date(t).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })}`;
 const DURUM = { calisiyor: 'şu an çalışıyor', tamam: 'son işini bitirdi', bekliyor: 'sırasını bekliyor', hata: 'takıldı, son çalışmasını bitiremedi', gecikti: 'gecikti, saati geçti ama başlamadı', durdu: 'durduruldu', kurulmadi: 'henüz açılmadı' };
 
+// Küçük model saymada yanılıyor, bu yüzden sayılar hazır verilir.
+const adlar = (l) => `${l.length} tane (yeniden eskiye: ${l.map((p) => p.ad).join(', ')})`;
+const yillar = (l) => [...new Set(l.map((p) => p.tarih.slice(0, 4)))].map((y) => `${y} yılında ${adlar(l.filter((p) => p.tarih.startsWith(y)))}`).join('; ');
+
 async function bilgi() {
   let d, canli = true;
   try {
@@ -53,6 +57,9 @@ async function bilgi() {
     ...d.ajanlar.map((a) => `- ${a.ad}: ${DURUM[a.durum] || a.durum}. İşi: ${a.ne} Çalışma günü: ${a.gun}.${a.sonraki && new Date(a.sonraki) > simdi ? ` Sıradaki çalışması: ${saatli(a.sonraki)}.` : ''}`),
     `\nÇIKAN PARÇALAR (${P.length} tane, yeniden eskiye):`,
     ...P.map((p) => `- ${p.ad}, ${p.kim}, ${gun(p.tarih)}`),
+    '\nPARÇA SAYILARI (kendin sayma, buradan oku):',
+    `- Hepsi: toplam ${P.length}; ${yillar(P)}`,
+    ...['Ceyhun Aksoy', 'Engin Türel', 'Serkan Kazanasmaz'].map((k) => [k, P.filter((p) => p.kim.split(', ').includes(k))]).map(([k, l]) => `- ${k}: toplam ${l.length}; ${yillar(l)}`),
     `\nYAYINLANAN VİDEOLAR (${yayinda.length} tane):`,
     ...yayinda.map((v) => `- ${v.ad}, ${gun(v.tarih)}, ${Object.keys(v.link || {}).join(', ')}${Object.entries(v.sayi || {}).map(([p, s]) => `, ${p} izlenme ${s.izlenme ?? 'bilinmiyor'}`).join('')}`),
     `\nPLANLANAN VİDEO GÜNLERİ: ${planli.map((v) => gun(v.tarih)).join('; ') || 'yok'}`,
