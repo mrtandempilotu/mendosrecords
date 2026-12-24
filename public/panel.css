@@ -117,6 +117,29 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 #is-liste h3{font-weight:550;font-size:18px;max-width:68ch}
 #daha{background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px;margin-top:8px}
 
+#giris{max-width:560px}
+#giris-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:end}
+#giris-form label{flex:1 1 260px;font-weight:650}
+#giris-form input{display:block;width:100%;margin-top:6px;font:inherit;min-height:48px;padding:0 14px;border:1px solid #66666f;border-radius:4px;background:#000;color:var(--ak)}
+#giris-kod input{font-size:22px;font-weight:700;letter-spacing:.2em}
+#giris-gonder{min-height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--cue);color:#1c0a00;font-weight:750}
+#giris-geri,#cikis{min-height:48px;background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px}
+#giris-form button:disabled{opacity:.5;cursor:default}
+#giris-not{margin-top:14px;min-height:1.5em;font-weight:600}
+#sonuc-liste h3.grup{font-size:24px;font-weight:800;margin:36px 0 10px}#sonuc-liste>:first-child{margin-top:0}
+.bulunan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.bulunan li{border-top:1px solid var(--cizgi);padding:14px 0;overflow-wrap:anywhere}
+.bulunan h4{margin:0;font-size:18px;font-weight:700}
+#sonuc-liste a{color:var(--cue);text-underline-offset:4px}
+.rapor{border-top:1px solid var(--cizgi)}.rapor:last-of-type{border-bottom:1px solid var(--cizgi)}
+.rapor summary{padding:16px 0;min-height:44px;cursor:pointer;font-weight:650;font-size:18px}
+.rapor summary span{color:var(--sis);font-weight:500;font-size:15px;margin-left:10px}
+.rapor-metin{max-width:72ch;padding:0 0 24px;overflow-wrap:anywhere}
+.rapor-metin>*+*{margin-top:12px}.rapor-metin h4{margin:24px 0 0;font-size:18px}
+.rapor-metin ul{list-style:disc;padding-left:22px}.rapor-metin ol{list-style:decimal;padding-left:26px}
+.tablo{overflow-x:auto}.tablo table{border-collapse:collapse;font-size:15px}.tablo td,.tablo th{border:1px solid var(--cizgi);padding:8px 12px;text-align:left;vertical-align:top;min-width:120px}
+#sonuc-liste>.ne:last-child{margin-top:20px}#cikis{margin-top:32px}
+
 #bot-ac{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;min-height:60px;padding:0 22px 0 10px;border:0;border-radius:30px;background:var(--ak);color:var(--gece);font-weight:750;font-size:17px;box-shadow:0 6px 24px #000a}
 #bot-ac:hover{background:var(--cue)}
 .minik{flex:none;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,var(--gece) 0 6%,var(--cue) 7% 36%,transparent 37%),conic-gradient(#000 0 12%,#55555f 17%,#000 22% 62%,#55555f 67%,#000 72%);animation:don 3.6s linear infinite}

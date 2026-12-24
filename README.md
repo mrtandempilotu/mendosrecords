@@ -20,8 +20,16 @@ Site: https://mendosrecords.vercel.app
 
 Bot yalnızca ücretsiz Nemotron modellerini kullanır. Ücretsiz günlük hak OpenRouter hesabının tamamı için ortaktır, bu yüzden hakkın yarısı bitince bot yapay zekâyı bırakır ve yerleşik cevaplarla devam eder. Anahtar yokken de böyle çalışır.
 
+## Ortak girişini açma (bir kez)
+Sonuçlar bölümünü (bulunan DJ'ler, fikirler, raporlar, taslaklar) yalnızca izinli e-postalar görebilir. Giriş, e-postaya gelen 6 haneli kodla yapılır.
+1. Kodları gönderecek Gmail hesabında 2 adımlı doğrulamayı aç, [uygulama şifresi](https://myaccount.google.com/apppasswords) oluştur.
+2. Vercel'de **Settings > Environment Variables**: `MAIL_ADRES` o Gmail adresi, `MAIL_SIFRE` uygulama şifresi. Depoya yazma.
+3. **Redeploy** de.
+
+İzinli adresler bu depoda durmaz. Sunucudaki `/etc/mendos-panel-giris.txt` dosyasında, satır başına bir adres olarak yazılır. Silinen adresin oturumu da kapanır.
+
 ## Bilmen gerekenler
-- Sayfayı herkes görebilir. Sunucu buraya yalnızca özet gönderir: ajanın durumu, yayınlanan videolar, planlanan tarihler, yapılan işin adı. Taslak metin, rapor, iletişim bilgisi ve anahtar gelmez.
+- Sonuçlar bölümü dışındaki her şeyi herkes görebilir. Sunucu açık bölüme yalnızca özet gönderir: ajanın durumu, yayınlanan videolar, planlanan tarihler, yapılan işin adı. Taslak metin, rapor, iletişim bilgisi ve anahtar gelmez.
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
 - Arama motorlarına kapalıdır. Google'da çıksın istersen `vercel.json` içindeki `X-Robots-Tag` satırını ve `public/index.html` içindeki `robots` satırını sil.
 - `public/ilk.json`, canlı bilgi gelene kadar gösterilen başlangıç bilgisidir.

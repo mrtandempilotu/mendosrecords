@@ -24,7 +24,7 @@
     </ul>
     <p id="baslik"></p>
     <p id="guncel" role="status"></p>
-    <nav><a href="#ajanlar">Ajanlar</a><a href="#parcalar">Parçalar</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a></nav>
+    <nav><a href="#ajanlar">Ajanlar</a><a href="#parcalar">Parçalar</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a><a href="#sonuclar">Sonuçlar</a></nav>
     <div id="dalga" aria-hidden="true"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"></svg></div>
   </header>
   <main>
@@ -32,6 +32,19 @@
     <section id="parcalar"><h2>Çıkan parçalar</h2><ul id="parca-liste"></ul></section>
     <section id="yayinlar"><h2>Yayınlar</h2><p id="yayin-ozet"></p><ul id="yayin-liste"></ul><div id="plan"><h3>Sıradaki videolar</h3><ol id="plan-liste"></ol></div></section>
     <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
+    <section id="sonuclar"><h2>Sonuçlar</h2>
+      <div id="giris">
+        <p class="ne">Ajanların bulduğu DJ'ler, fikirler ve mesaj taslakları burada. Yalnızca ortaklar görebilir.</p>
+        <form id="giris-form">
+          <label id="giris-adres">E-posta adresin<input type="email" name="eposta" autocomplete="email" maxlength="254" required></label>
+          <label id="giris-kod" hidden>Mailine gelen 6 haneli kod<input type="text" name="kod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7"></label>
+          <button id="giris-gonder">Kod gönder</button>
+          <button id="giris-geri" type="button" hidden>Yeni kod iste</button>
+        </form>
+        <p id="giris-not" role="status"></p>
+      </div>
+      <div id="sonuc-ic" hidden><div id="sonuc-liste"></div><button id="cikis" type="button">Çıkış yap</button></div>
+    </section>
   </main>
 </div>
 <button id="bot-ac" type="button" aria-expanded="false" aria-controls="bot"><span class="minik" aria-hidden="true"></span>Bota sor</button>
@@ -45,6 +58,7 @@
 <p id="yukleniyor">Yükleniyor…</p>
 <noscript>Panelin çalışması için JavaScript açık olmalı.</noscript>
 <script src="panel.js"></script>
+<script src="sonuclar.js"></script>
 <script src="bot.js"></script>
 </body>
 </html>

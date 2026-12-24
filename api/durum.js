@@ -6,7 +6,7 @@ export async function GET() {
     const r = await get('durum.json', { access: 'private', useCache: false });
     if (r?.stream) {
       return new Response(r.stream, {
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=0, s-maxage=120, stale-while-revalidate=600' },
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' },
       });
     }
   } catch (e) {
