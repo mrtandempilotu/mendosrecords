@@ -68,7 +68,7 @@
     $('sonuc-liste').replaceChildren(...(parca.length ? [...parca, el('p', 'ne', 'Bunları yapay zekâ yazar, yanlış olabilir. Birine yazmadan önce linkten kontrol et.')] : [el('p', '', 'Henüz sonuç yok. Ajanlar çalıştıkça burada görünecek.')]));
   }
 
-  const ekran = (icerde) => { $('giris').hidden = icerde; $('sonuc-ic').hidden = !icerde; hatirla.set(icerde); if (!icerde) $('sonuc-liste').replaceChildren(); };
+  const ekran = (icerde) => { $('giris').hidden = icerde; $('sonuc-ic').hidden = !icerde; $('ust-giris').textContent = icerde ? 'Sonuçlar' : 'Ortak girişi'; hatirla.set(icerde); if (!icerde) $('sonuc-liste').replaceChildren(); };
   async function getir() {
     try {
       const r = await fetch('api/sonuclar');
@@ -101,6 +101,10 @@
   const adimSifirla = () => { $('giris-kod').hidden = true; $('giris-adres').hidden = false; $('giris-geri').hidden = true; F.kod.required = false; F.reset(); $('giris-gonder').textContent = 'Kod gönder'; $('giris-not').textContent = ''; };
   $('giris-geri').addEventListener('click', () => { $('giris-not').textContent = ''; adim(false); });
   $('cikis').addEventListener('click', async () => { try { await fetch('api/giris', { method: 'DELETE' }); ekran(false); } catch { /* bağlantı yoksa oturum açık kalır */ } });
+
+  $('ust-giris').addEventListener('click', () => { if (!$('giris').hidden) setTimeout(() => (kodda() ? F.kod : F.eposta).focus({ preventScroll: true }), 600); });
+  // Sayfa hazır olunca görünür olduğu için linkteki bölüme burada inilir.
+  if (location.hash === '#sonuclar') new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(() => $('sonuclar').scrollIntoView(), 300); } }).observe($('panel'), { attributes: true });
 
   // Hiç giriş yapmamış ziyaretçi için sunucuya boşuna sorulmaz.
   if (hatirla.get()) getir();

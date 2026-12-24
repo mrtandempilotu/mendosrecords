@@ -21,6 +21,8 @@ header h1{font-size:clamp(56px,11.4vw,176px);font-weight:900;line-height:.9;lett
 .calisan-var #kadro{color:var(--play)}
 #baslik{font-size:clamp(18px,1.6vw,22px);font-weight:700;margin-top:clamp(20px,2.4vw,34px)}
 #guncel{margin-top:2px;color:var(--sis);max-width:34ch}#guncel.eski{color:var(--cue);font-weight:600}
+#ust-giris{position:absolute;z-index:2;top:16px;right:var(--yan);display:flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ak);color:var(--gece);border-radius:4px;font-weight:750;text-decoration:none;box-shadow:0 4px 18px #000a}
+#ust-giris:hover{background:var(--cue)}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(28px,3.4vw,48px) 0 28px}
 nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--ak);color:var(--gece);border-radius:4px;font-weight:650;text-decoration:none}
 nav a:hover{background:var(--cue)}
@@ -117,7 +119,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 #is-liste h3{font-weight:550;font-size:18px;max-width:68ch}
 #daha{background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px;margin-top:8px}
 
-#giris{max-width:560px}
+#giris{max-width:560px}#giris h3{font-size:24px;font-weight:800;margin:0 0 8px}
 #giris-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:end}
 #giris-form label{flex:1 1 260px;font-weight:650}
 #giris-form input{display:block;width:100%;margin-top:6px;font:inherit;min-height:48px;padding:0 14px;border:1px solid #66666f;border-radius:4px;background:#000;color:var(--ak)}
