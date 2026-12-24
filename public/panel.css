@@ -15,10 +15,13 @@ button{font:inherit;color:inherit;min-height:44px;cursor:pointer}
 
 header{position:relative;isolation:isolate;overflow:hidden;padding:14px var(--yan) 0}
 #pikap{position:absolute;z-index:-1;width:min(58vw,680px);right:max(-9vw,-120px);top:-34px}
-header h1{font-size:clamp(56px,11.4vw,176px);font-weight:900;line-height:.9;letter-spacing:-.04em;margin:clamp(40px,6vw,88px) 0 0 -.04em}
-#baslik{font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.2;margin-top:clamp(20px,2.6vw,36px);max-width:24ch;text-wrap:balance}
-#guncel{margin-top:8px;color:var(--sis);max-width:34ch}#guncel.eski{color:var(--cue);font-weight:600}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(36px,6vw,72px) 0 28px}
+header h1{font-size:clamp(56px,11.4vw,176px);font-weight:900;line-height:.9;letter-spacing:-.04em;margin:clamp(40px,4.4vw,64px) 0 0 -.04em}
+#kadro{margin-top:clamp(18px,2.2vw,32px);font-size:clamp(25px,3vw,44px);font-weight:750;font-stretch:112%;line-height:1.16;letter-spacing:-.015em;color:var(--cue)}
+#kadro li{display:block;width:fit-content}#kadro a{text-decoration:none}#kadro a:hover{color:var(--ak)}
+.calisan-var #kadro{color:var(--play)}
+#baslik{font-size:clamp(18px,1.6vw,22px);font-weight:700;margin-top:clamp(20px,2.4vw,34px)}
+#guncel{margin-top:2px;color:var(--sis);max-width:34ch}#guncel.eski{color:var(--cue);font-weight:600}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(28px,3.4vw,48px) 0 28px}
 nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--ak);color:var(--gece);border-radius:4px;font-weight:650;text-decoration:none}
 nav a:hover{background:var(--cue)}
 .etiket{fill:var(--cue)}
