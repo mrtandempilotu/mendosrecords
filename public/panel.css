@@ -14,11 +14,10 @@ button{font:inherit;color:inherit;min-height:44px;cursor:pointer}
 #yukleniyor{padding:40vh 16px;text-align:center;color:var(--sis)}
 
 header{position:relative;isolation:isolate;overflow:hidden;padding:14px var(--yan) 0}
-.ust{min-height:44px;display:flex;align-items:center;font-size:18px}
-.ust strong{font-stretch:125%;font-weight:850}
 #pikap{position:absolute;z-index:-1;width:min(58vw,680px);right:max(-9vw,-120px);top:-34px}
-header h1{font-size:clamp(36px,6.4vw,76px);max-width:11ch;margin-top:clamp(60px,9vw,120px)}
-#guncel{margin-top:16px;color:var(--sis);max-width:34ch}#guncel.eski{color:var(--cue);font-weight:600}
+header h1{font-size:clamp(56px,11.4vw,176px);font-weight:900;line-height:.9;letter-spacing:-.04em;margin:clamp(40px,6vw,88px) 0 0 -.04em}
+#baslik{font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.2;margin-top:clamp(20px,2.6vw,36px);max-width:24ch;text-wrap:balance}
+#guncel{margin-top:8px;color:var(--sis);max-width:34ch}#guncel.eski{color:var(--cue);font-weight:600}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(36px,6vw,72px) 0 28px}
 nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--ak);color:var(--gece);border-radius:4px;font-weight:650;text-decoration:none}
 nav a:hover{background:var(--cue)}
@@ -108,7 +107,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 @media(max-width:900px){#ajan-liste{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
   #pikap{width:104vw;right:-34vw;top:-20vw}
-  header h1{margin-top:52vw}
+  header h1{font-size:16vw;margin-top:46vw}
   #ajan-liste{grid-template-columns:1fr;gap:10px}
   #ajan-liste li{display:grid;grid-template-columns:124px 1fr;gap:14px}
   .ekran{padding:4px}.yazi{padding:6px 4px 6px 0}.yazi .durum{margin-top:8px}
