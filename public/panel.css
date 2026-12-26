@@ -121,6 +121,8 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 
 #giris{max-width:560px}#giris h3{font-size:24px;font-weight:800;margin:0 0 8px}
 #cikis{min-height:48px;background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px}
+#google-giris{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin:20px 0 12px;padding:0 20px;background:#fff;color:#1f1f1f;border-radius:4px;font-weight:650;text-decoration:none}
+#google-giris:hover{background:#e8e8ec}
 #giris-not{margin-top:14px;min-height:1.5em;font-weight:600}
 #sonuc-liste h3.grup{font-size:24px;font-weight:800;margin:36px 0 10px}#sonuc-liste>:first-child{margin-top:0}
 .bulunan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}

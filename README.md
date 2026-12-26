@@ -2,7 +2,7 @@
 
 Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese açık sayfa.
 
-Site: https://mendosrecords.vercel.app
+Site: https://mendosrecords.com
 
 ## Vercel'e alma
 1. Bu klasördeki her şeyi GitHub deposuna yükle.
@@ -21,7 +21,11 @@ Site: https://mendosrecords.vercel.app
 Bot yalnızca ücretsiz Nemotron modellerini kullanır. Ücretsiz günlük hak OpenRouter hesabının tamamı için ortaktır, bu yüzden hakkın yarısı bitince bot yapay zekâyı bırakır ve yerleşik cevaplarla devam eder. Anahtar yokken de böyle çalışır.
 
 ## Ortak girişi
-Sonuçlar bölümünü (bulunan DJ'ler, fikirler, raporlar, taslaklar) yalnızca kişiye özel linki olanlar görebilir. Şifre veya mail ayarı gerekmez. Linki açan kişi o tarayıcıda 30 gün içeride kalır, sonra aynı linki yeniden açar.
+Sonuçlar bölümünü (bulunan DJ'ler, fikirler, raporlar, taslaklar) yalnızca izinli ortaklar görebilir. İki giriş yolu var: Google hesabı veya kişiye özel link.
+
+Google girişi `https://mendosrecords.com` adresinden yapılır. İstemci kimliği `google-istemci.js` dosyasında, Google Cloud'daki kaydı "Mendos Records" projesindedir. Gizli anahtar kullanılmaz. Yalnızca izin listesindeki adresler girebilir.
+
+Linki açan kişi o tarayıcıda 30 gün içeride kalır, sonra aynı linki yeniden açar.
 
 Linkleri sunucudaki `linkler.py` üretir ve bu depoya girmez. Sunucuda ve sitede yalnızca linklerin SHA-256 özeti durur. Bir kişiye yeni link üretilince eski linki ve onunla açılan oturumlar kapanır. Linki başkasına verme, linki açan herkes girebilir.
 

@@ -1,4 +1,4 @@
-// Ortaklara özel sonuçlar. Giriş kişiye özel linkle yapılır, oturum çerezini tarayıcı tutar.
+// Ortaklara özel sonuçlar. Giriş Google ile veya kişiye özel linkle yapılır, oturum çerezini tarayıcı tutar.
 {
   const $ = (id) => document.getElementById(id);
   const { el, gun } = globalThis.MENDOS;
@@ -80,27 +80,33 @@
   }
 
   const bolumeIn = () => $('sonuclar').scrollIntoView();
-  const HATA = { 400: 'Link eksik kopyalanmış. Linkin tamamını aç.', 401: 'Bu link geçersiz veya iptal edilmiş. Yeni link iste.', 429: 'Çok hızlı denendi. Bir dakika bekleyip linki yeniden aç.' };
-  // Anahtar adresin # bölümünde durur, tarayıcı o bölümü sunucuya veya başka siteye göndermez. Okununca adresten de silinir.
-  async function linkleGir() {
-    const anahtar = location.hash.match(/^#giris=(.*)$/)?.[1];
-    if (anahtar === undefined) return false;
+  const LINK = { 400: 'Link eksik kopyalanmış. Linkin tamamını aç.', 401: 'Bu link geçersiz veya iptal edilmiş. Yeni link iste.', 429: 'Çok hızlı denendi. Bir dakika bekleyip linki yeniden aç.' };
+  const GOOGLE = { 401: 'Google girişi tamamlanamadı. Düğmeye yeniden bas.', 403: 'Bu Google hesabının izni yok. İzin verilen adresinle dene.', 429: 'Çok hızlı denendi. Bir dakika bekleyip yeniden dene.' };
+  // Link anahtarı da Google'ın cevabı da adresin # bölümünde gelir, tarayıcı o bölümü sunucuya göndermez. Okununca adresten silinir.
+  async function adrestenGir() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const link = p.has('giris'), google = p.has('id_token');
+    if (!link && !google && !p.has('error')) return false;
     history.replaceState(null, '', location.pathname + '#sonuclar');
-    $('giris-not').textContent = 'Giriş yapılıyor…';
-    try {
-      const r = await fetch('api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ anahtar }) });
-      $('giris-not').textContent = r.ok ? '' : HATA[r.status] || 'Şu an olmuyor. Biraz sonra linki yeniden aç.';
-      if (r.ok) await getir();
-    } catch { $('giris-not').textContent = 'Bağlantı yok. Linki yeniden aç.'; }
+    if (!link && !google) $('giris-not').textContent = 'Google girişi iptal edildi.';
+    else {
+      const HATA = link ? LINK : GOOGLE;
+      $('giris-not').textContent = 'Giriş yapılıyor…';
+      try {
+        const r = await fetch('api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(link ? { anahtar: p.get('giris') } : { google: p.get('id_token') }) });
+        $('giris-not').textContent = r.ok ? '' : HATA[r.status] || 'Şu an olmuyor. Biraz sonra yeniden dene.';
+        if (r.ok) await getir();
+      } catch { $('giris-not').textContent = 'Bağlantı yok. Yeniden dene.'; }
+    }
     if (!$('panel').hidden) bolumeIn();
     return true;
   }
   $('cikis').addEventListener('click', async () => { try { await fetch('api/giris', { method: 'DELETE' }); ekran(false); } catch { /* bağlantı yoksa oturum açık kalır */ } });
 
   // Sayfa hazır olunca görünür olduğu için linkteki bölüme burada inilir.
-  if (/^#(sonuclar|giris=)/.test(location.hash)) new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(bolumeIn, 300); } }).observe($('panel'), { attributes: true });
-  addEventListener('hashchange', linkleGir);
+  if (/^#(sonuclar$|.*(giris|id_token|error)=)/.test(location.hash)) new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(bolumeIn, 300); } }).observe($('panel'), { attributes: true });
+  addEventListener('hashchange', adrestenGir);
 
   // Hiç giriş yapmamış ziyaretçi için sunucuya boşuna sorulmaz.
-  linkleGir().then((link) => { if (!link && hatirla.get()) getir(); });
+  adrestenGir().then((denendi) => { if (!denendi && hatirla.get()) getir(); });
 }
