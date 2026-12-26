@@ -1,7 +1,8 @@
-import { SITE, yonlendir } from '../lib/google.js';
+import { ADRESLER, yonlendir } from '../lib/google.js';
 
-// "Google ile giriş yap" düğmesi buraya gelir.
+// "Google ile giriş yap" düğmesi buraya gelir. Çerez adrese bağlı olduğu için giriş, dönülecek adreste başlar.
 export function GET(request) {
-  if (request.headers.get('host') !== new URL(SITE).host) return new Response(null, { status: 302, headers: { Location: `${SITE}/api/google`, 'Cache-Control': 'no-store' } });
-  return yonlendir();
+  const adres = request.headers.get('host');
+  if (!ADRESLER.includes(adres)) return new Response(null, { status: 302, headers: { Location: `https://${ADRESLER[0]}/api/google`, 'Cache-Control': 'no-store' } });
+  return yonlendir(adres);
 }
