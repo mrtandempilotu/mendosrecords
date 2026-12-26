@@ -1,69 +1,15 @@
+// Ortak paneli: ajanlar, yayınlar, yapılan işler. Bütün bilgi girişten sonra /api/durum'dan gelir.
 {
-  const $ = (id) => document.getElementById(id);
-  // Bütün veri metin olarak eklenir, HTML olarak yorumlanmaz.
-  const el = (tag, cls, ...ic) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    e.append(...ic.filter((x) => x !== null && x !== undefined && x !== ''));
-    return e;
-  };
-  const TZ = 'Europe/Istanbul';
-  const gunKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
-  const saat = (d) => new Intl.DateTimeFormat('tr', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(d);
-  const gunAy = (d) => new Intl.DateTimeFormat('tr', { timeZone: TZ, day: 'numeric', month: 'long' }).format(d);
-  const gunAdi = (d) => new Intl.DateTimeFormat('tr', { timeZone: TZ, weekday: 'long' }).format(d);
-  const tarihten = (s) => new Date(s + 'T12:00:00+03:00');
-  const goreli = (d) => {
-    const fark = Math.round((tarihten(gunKey(d)) - tarihten(gunKey(new Date()))) / 864e5);
-    if (fark === 0) return 'bugün';
-    if (fark === 1) return 'yarın';
-    if (fark === -1) return 'dün';
-    return fark > 0 && fark < 7 ? gunAdi(d) : gunAy(d);
-  };
-  const an = (iso) => { const d = new Date(iso); return `${goreli(d)} ${saat(d)}`; };
-  const buyuk = (s) => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
-  const sayi = (n) => Number(n || 0).toLocaleString('tr');
+  const M = globalThis.MENDOS, { $, el, an, gunKey, gunAy, gunAdi, tarihten, sayi, cek, site: SITE } = M;
+  const tekrar = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
   const DURUM = { calisiyor: 'Şu an çalışıyor', tamam: 'Son işini bitirdi', bekliyor: 'Sırasını bekliyor', hata: 'Takıldı', gecikti: 'Gecikti', durdu: 'Durduruldu', kurulmadi: 'Henüz açılmadı' };
   const YAYIN = { yayinda: 'Yayında', kismen: 'Bazı hesaplarda yayında', onayli: 'Hazır, gününü bekliyor', onay: 'Onay bekliyor', eksik: 'Hazırlanıyor' };
-  const SITE = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 
   // Ekranda görünmeyen kartların animasyonu durur, telefonun pili yorulmaz.
   const gozcu = new IntersectionObserver((k) => k.forEach((x) => x.target.classList.toggle('gorunur', x.isIntersecting)), { rootMargin: '80px' });
 
-  let parcaListe = [];
-  let veri = null, canli = false, hepsi = false;
-
-  const tekrar = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-
-  // Baştaki pikap: plak, kenardaki nokta sırası, iğne kolu.
-  function pikap() {
-    $('pikap').innerHTML = `
-      <circle cx="300" cy="300" r="292" fill="#1b1b20"/>
-      <g class="plak">
-        <circle cx="300" cy="300" r="284" fill="none" stroke="#8b8b94" stroke-width="7" stroke-dasharray="7 11.6"/>
-        <circle cx="300" cy="300" r="268" fill="#050506"/>
-        ${tekrar(13, (i) => `<circle cx="300" cy="300" r="${118 + i * 11}" fill="none" stroke="#fff" stroke-opacity="${i % 4 ? 0.09 : 0.24}" stroke-width="${i % 4 ? 1 : 2}"/>`)}
-        <path d="M300 300 118 118a257 257 0 0 1 86-57ZM300 300l182 182a257 257 0 0 1-86 57Z" fill="#fff" fill-opacity=".09"/>
-        <circle cx="300" cy="300" r="98" class="etiket"/>
-        <path d="M252 332v-64h20l28 34 28-34h20v64h-22v-30l-26 32-26-32v30Z" fill="#0b0b0d"/>
-        <circle cx="300" cy="222" r="6" fill="#0b0b0d"/><circle cx="300" cy="354" r="5" fill="#0b0b0d"/>
-      </g>
-      <g class="kol"><path d="M560 60 548 330 452 452" fill="none" stroke="#c9c9d1" stroke-width="11" stroke-linejoin="round"/><circle cx="560" cy="60" r="34" fill="#34343c"/><circle cx="560" cy="60" r="16" fill="#c9c9d1"/><path d="m462 428 20 16-36 44-26-20Z" fill="#f4f4f6"/></g>`;
-  }
-
-  // Sahne ekranındaki gibi kayan dalga formu. İki eş yarı, bu yüzden dikişsiz döner.
-  function dalga() {
-    const N = 200, w = 1200 / N;
-    const boy = (i) => {
-      const vurus = i % 10, bar = Math.floor(i / 40);
-      const kick = bar === 3 ? 0 : Math.max(0, 1 - vurus / 4.5);
-      const hat = (i + 5) % 10 < 2 ? 0.5 : 0;
-      return 6 + 40 * Math.max(kick, hat, 0.22 + 0.16 * Math.sin(i * 1.7) * Math.cos(i * 0.43));
-    };
-    const yari = (x0) => tekrar(N, (i) => { const b = boy(i); return `M${(x0 + i * w).toFixed(1)} ${(50 - b).toFixed(1)}v${(2 * b).toFixed(1)}`; });
-    $('dalga').firstElementChild.innerHTML = `<path d="${yari(0)}${yari(1200)}"/>`;
-  }
+  let veri = null, hepsi = false;
 
   // Her ajanın işini anlatan kendi hareketli çizimi (160 x 100).
   const plakcik = (x) => `<g class="don"><circle cx="${x}" cy="44" r="26"/><circle cx="${x}" cy="44" r="8" class="dolu"/><path d="M${x} 32V20"/></g>`;
@@ -83,7 +29,6 @@
 
   function baslik(d) {
     const a = d.ajanlar;
-    if (!canli) return `${a.length} ajan göreve hazır`;
     const c = a.filter((x) => x.durum === 'calisiyor').map((x) => x.ad);
     if (c.length) return `${c.join(' ve ')} şu an çalışıyor`;
     const h = a.filter((x) => x.durum === 'hata' || x.durum === 'gecikti').map((x) => x.ad);
@@ -99,9 +44,8 @@
     if (!veri) return;
     const dk = Math.floor((Date.now() - new Date(veri.guncel)) / 6e4), g = $('guncel');
     // VPS değişiklik yoksa saatte bir haber verir.
-    g.className = canli && dk > 150 ? 'eski' : '';
-    g.textContent = !canli ? `Canlı bağlantı henüz açılmadı. Bu bilgi ${gunAy(new Date(veri.guncel))} tarihli.`
-      : dk > 150 ? `Sunucudan haber gelmiyor. Son bilgi: ${an(veri.guncel)}.`
+    g.className = dk > 150 ? 'eski' : '';
+    g.textContent = dk > 150 ? `Sunucudan haber gelmiyor. Son bilgi: ${an(veri.guncel)}.`
       : `Son bilgi: ${an(veri.guncel)}`;
   }
 
@@ -159,56 +103,19 @@
     $('daha').hidden = hepsi || d.isler.length <= 12;
   }
 
-  const cek = async (u) => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
-
+  // Ajan bilgisi yalnızca girişten sonra istenir. Oturum bittiyse sonuclar.js giriş ekranına döner.
   async function yenile() {
-    let j = await cek('api/durum'), ilk = false;
-    if (!j && !veri) { j = await cek('ilk.json'); ilk = true; } // canlı bilgi henüz yoksa başlangıç bilgisi
-    if (!j) {
-      if (!veri) $('yukleniyor').textContent = 'Bilgi şu an alınamıyor. Biraz sonra tekrar dene.';
-      else yasYaz();
-      return;
-    }
+    const j = await cek('/api/durum');
+    if (!j) { if (veri) yasYaz(); else $('baslik').textContent = 'Ajan bilgisi şu an alınamıyor.'; return; }
     const degisti = JSON.stringify(j) !== JSON.stringify(veri);
-    veri = j; canli = !ilk;
-    $('panel').hidden = false; $('yukleniyor').hidden = true;
+    veri = j;
     if (degisti) ciz(); else yasYaz();
   }
-
-  // Çıkan parçalar public/parcalar.json dosyasından gelir. Yeni parça çıkınca oraya bir satır eklenir.
-  async function parcalar() {
-    const p = await cek('parcalar.json');
-    $('parcalar').hidden = !Array.isArray(p) || !p.length;
-    if ($('parcalar').hidden) return;
-    parcaListe = p;
-    $('parca-liste').replaceChildren(...p.map((x) => {
-      const kapak = el('div', 'zarf-kapak', el('span', '', x.ad)); // kapak resmi yüklenmezse adı görünür
-      if (/^#[0-9a-f]{6}$/i.test(x.renk)) kapak.style.backgroundColor = x.renk;
-      if (/^https:\/\/i\.scdn\.co\//.test(x.kapak)) {
-        const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.width = img.height = 300;
-        img.addEventListener('error', () => img.remove());
-        img.src = x.kapak; kapak.append(img);
-      }
-      const yas = (Date.now() - tarihten(x.tarih)) / 864e5;
-      const a = el('a', '', el('div', 'zarf', el('div', 'disk'), kapak),
-        el('h3', '', x.ad), el('p', 'ne', x.kim),
-        el('p', yas < 30 ? 'cikis yeni' : 'cikis', yas < 30 ? 'Yeni çıktı' : new Intl.DateTimeFormat('tr', { timeZone: TZ, month: 'long', year: 'numeric' }).format(tarihten(x.tarih))),
-        el('p', 'dinle', "Spotify'da dinle"));
-      if (/^https:\/\/open\.spotify\.com\//.test(x.link)) a.href = x.link;
-      a.target = '_blank'; a.rel = 'noopener noreferrer';
-      return el('li', '', a);
-    }));
-  }
-
   $('daha').addEventListener('click', () => { hepsi = true; ciz(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) yenile(); });
-  setInterval(() => { if (!document.hidden) yenile(); }, 5 * 60e3);
+  const acik = () => !document.hidden && !$('panel').hidden;
+  document.addEventListener('visibilitychange', () => { if (acik()) yenile(); });
+  setInterval(() => { if (acik()) yenile(); }, 5 * 60e3);
 
-  // bot.js bu bilgileri okur.
-  globalThis.MENDOS = { el, an, site: SITE, veri: () => veri, canli: () => canli, parcalar: () => parcaListe, gun: (s) => gunAy(tarihten(s)) };
-
-  pikap();
-  dalga();
-  parcalar();
-  yenile();
+  M.veri = () => veri;
+  M.panel = { ac: yenile, sil: () => { veri = null; for (const x of ['ajan-liste', 'yayin-liste', 'plan-liste', 'is-liste', 'baslik', 'guncel', 'yayin-ozet']) $(x).replaceChildren(); } };
 }

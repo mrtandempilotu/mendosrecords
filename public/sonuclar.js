@@ -1,7 +1,6 @@
 // Ortaklara özel sonuçlar. Giriş Google ile veya kişiye özel linkle yapılır, oturum çerezini tarayıcı tutar.
 {
-  const $ = (id) => document.getElementById(id);
-  const { el, gun } = globalThis.MENDOS;
+  const M = globalThis.MENDOS, { $, el, gun } = M;
   const hatirla = { get: () => { try { return localStorage.getItem('mendos-giris'); } catch { return null; } }, set: (v) => { try { v ? localStorage.setItem('mendos-giris', '1') : localStorage.removeItem('mendos-giris'); } catch { /* kapalı olabilir */ } } };
 
   const link = (u, ad) => { const a = el('a', '', ad || u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
@@ -68,18 +67,29 @@
     $('sonuc-liste').replaceChildren(...(parca.length ? [...parca, el('p', 'ne', 'Bunları yapay zekâ yazar, yanlış olabilir. Birine yazmadan önce linkten kontrol et.')] : [el('p', '', 'Henüz sonuç yok. Ajanlar çalıştıkça burada görünecek.')]));
   }
 
-  const ekran = (icerde) => { $('giris').hidden = icerde; $('sonuc-ic').hidden = !icerde; $('ust-giris').textContent = icerde ? 'Sonuçlar' : 'Ortak girişi'; hatirla.set(icerde); if (!icerde) $('sonuc-liste').replaceChildren(); };
+  let icerik = '', zaman = 0;
+  const ekran = (icerde) => {
+    $('yukleniyor').hidden = true; $('kapi').hidden = icerde; $('panel').hidden = !icerde;
+    hatirla.set(icerde);
+    if (!icerde) { icerik = ''; $('sonuc-liste').replaceChildren(); M.analizSil(); M.toplantilar(null); M.panel.sil(); }
+  };
+  // Panel zaten açıksa eski bilgiyle açık kalır.
+  const sorun = (m) => { if (!$('panel').hidden) return; $('yukleniyor').hidden = true; $('kapi').hidden = false; $('giris-not').textContent = m; };
   async function getir() {
     try {
-      const r = await fetch('api/sonuclar');
-      if (r.ok) { goster(await r.json()); ekran(true); return true; }
+      const r = await fetch('/api/sonuclar');
+      if (r.ok) {
+        const d = await r.json(), yeni = JSON.stringify(d); zaman = Date.now();
+        if (yeni !== icerik) { icerik = yeni; goster(d); M.analiz(d.analiz); M.toplantilar(d.toplantilar); }
+        if ($('panel').hidden) { ekran(true); M.panel.ac(); }
+        return true;
+      }
       if (r.status === 401) ekran(false);
-      else $('giris-not').textContent = 'Sonuçlar şu an açılamıyor. Biraz sonra tekrar dene.';
-    } catch { $('giris-not').textContent = 'Bağlantı yok. Tekrar dene.'; }
+      else sorun('Panel şu an açılamıyor. Biraz sonra tekrar dene.');
+    } catch { sorun('Bağlantı yok. Tekrar dene.'); }
     return false;
   }
 
-  const bolumeIn = () => $('sonuclar').scrollIntoView();
   const LINK = { 400: 'Link eksik kopyalanmış. Linkin tamamını aç.', 401: 'Bu link geçersiz veya iptal edilmiş. Yeni link iste.', 429: 'Çok hızlı denendi. Bir dakika bekleyip linki yeniden aç.' };
   const GOOGLE = { 401: 'Google girişi tamamlanamadı. Düğmeye yeniden bas.', 403: 'Bu Google hesabının izni yok. İzin verilen adresinle dene.', 429: 'Çok hızlı denendi. Bir dakika bekleyip yeniden dene.' };
   // Link anahtarı da Google'ın cevabı da adresin # bölümünde gelir, tarayıcı o bölümü sunucuya göndermez. Okununca adresten silinir.
@@ -87,26 +97,27 @@
     const p = new URLSearchParams(location.hash.slice(1));
     const link = p.has('giris'), google = p.has('id_token');
     if (!link && !google && !p.has('error')) return false;
-    history.replaceState(null, '', location.pathname + '#sonuclar');
+    history.replaceState(null, '', location.pathname);
+    $('yukleniyor').hidden = true; if ($('panel').hidden) $('kapi').hidden = false;
     if (!link && !google) $('giris-not').textContent = 'Google girişi iptal edildi.';
     else {
       const HATA = link ? LINK : GOOGLE;
       $('giris-not').textContent = 'Giriş yapılıyor…';
       try {
-        const r = await fetch('api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(link ? { anahtar: p.get('giris') } : { google: p.get('id_token') }) });
+        const r = await fetch('/api/giris', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(link ? { anahtar: p.get('giris') } : { google: p.get('id_token') }) });
         $('giris-not').textContent = r.ok ? '' : HATA[r.status] || 'Şu an olmuyor. Biraz sonra yeniden dene.';
         if (r.ok) await getir();
       } catch { $('giris-not').textContent = 'Bağlantı yok. Yeniden dene.'; }
     }
-    if (!$('panel').hidden) bolumeIn();
     return true;
   }
-  $('cikis').addEventListener('click', async () => { try { await fetch('api/giris', { method: 'DELETE' }); ekran(false); } catch { /* bağlantı yoksa oturum açık kalır */ } });
+  $('cikis').addEventListener('click', async () => { try { await fetch('/api/giris', { method: 'DELETE' }); ekran(false); } catch { /* bağlantı yoksa oturum açık kalır */ } });
 
-  // Sayfa hazır olunca görünür olduğu için linkteki bölüme burada inilir.
-  if (/^#(sonuclar$|.*(giris|id_token|error)=)/.test(location.hash)) new MutationObserver((_, g) => { if (!$('panel').hidden) { g.disconnect(); setTimeout(bolumeIn, 300); } }).observe($('panel'), { attributes: true });
   addEventListener('hashchange', adrestenGir);
 
+  // Telefonda açık kalan sayfa yeniden öne gelince sayılar tazelenir.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('panel').hidden && Date.now() - zaman > 10 * 6e4) getir(); });
+
   // Hiç giriş yapmamış ziyaretçi için sunucuya boşuna sorulmaz.
-  adrestenGir().then((denendi) => { if (!denendi && hatirla.get()) getir(); });
+  adrestenGir().then((denendi) => { if (denendi) return; if (hatirla.get()) getir(); else ekran(false); });
 }
