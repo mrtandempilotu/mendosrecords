@@ -1,16 +1,17 @@
 import { get } from '@vercel/blob';
+import { cevap } from '../lib/imza.js';
+import { kimGirdi } from '../lib/oturum.js';
 
-// Herkese açık özet. Kısa süre önbellekte tutulur, böylece çok ziyaret kotayı bitirmez.
-export async function GET() {
+// Ajanların durumu, yayınlar ve yapılan işler. Yalnızca giriş yapan ortaklara.
+export async function GET(request) {
   try {
+    if (!await kimGirdi(request)) return cevap({ hata: 'giriş gerekli' }, 401);
     const r = await get('durum.json', { access: 'private', useCache: false });
-    if (r?.stream) {
-      return new Response(r.stream, {
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' },
-      });
-    }
+    if (!r?.stream) return cevap({ hata: 'veri yok' }, 503);
+    const { ajanlar, videolar, isler, guncel } = JSON.parse(await new Response(r.stream).text());
+    return cevap({ ajanlar, videolar, isler, guncel });
   } catch (e) {
-    console.error(e);
+    console.error('durum:', e.message);
+    return cevap({ hata: 'şu an olmuyor' }, 502);
   }
-  return Response.json({ hata: 'veri yok' }, { status: 503, headers: { 'Cache-Control': 'public, max-age=0, s-maxage=60' } });
 }

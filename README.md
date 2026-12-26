@@ -1,6 +1,6 @@
 # Mendos Records
 
-Ajansın durumunu, yayınlanan videoları ve yapılan işleri gösteren, herkese açık sayfa.
+İki sayfa var. Ana sayfa herkese açıktır: çıkan parçalar ve altta kayan yeni videolar. `/ortak/` üç ortağın panelidir: analiz, ajanlar, yayınlar, yapılan işler, toplantılar, sonuçlar. Panelin bilgisi giriş yapmadan sunucudan da dönmez.
 
 Site: https://mendosrecords.com
 
@@ -21,7 +21,7 @@ Site: https://mendosrecords.com
 Bot yalnızca ücretsiz Nemotron modellerini kullanır. Ücretsiz günlük hak OpenRouter hesabının tamamı için ortaktır, bu yüzden hakkın yarısı bitince bot yapay zekâyı bırakır ve yerleşik cevaplarla devam eder. Anahtar yokken de böyle çalışır.
 
 ## Ortak girişi
-Sonuçlar bölümünü (bulunan DJ'ler, fikirler, raporlar, taslaklar) yalnızca izinli ortaklar görebilir. İki giriş yolu var: Google hesabı veya kişiye özel link.
+Paneli yalnızca izinli ortaklar görebilir. Giriş ana sayfadaki **Ortak girişi** düğmesinden yapılır; Google ve kişiye özel linkler ana sayfaya döner, oradan `/ortak/` sayfasına geçer. İki giriş yolu var: Google hesabı veya kişiye özel link.
 
 Google girişi `https://www.mendosrecords.com` adresinden yapılır. İstemci kimliği `google-istemci.js` dosyasında, Google Cloud'daki kaydı "Mendos Records" projesindedir. Gizli anahtar kullanılmaz. Yalnızca izin listesindeki adresler girebilir.
 
@@ -30,10 +30,11 @@ Linki açan kişi o tarayıcıda 30 gün içeride kalır, sonra aynı linki yeni
 Linkleri sunucudaki `linkler.py` üretir ve bu depoya girmez. Sunucuda ve sitede yalnızca linklerin SHA-256 özeti durur. Bir kişiye yeni link üretilince eski linki ve onunla açılan oturumlar kapanır. Linki başkasına verme, linki açan herkes girebilir.
 
 ## Bilmen gerekenler
-- Sonuçlar bölümü dışındaki her şeyi herkes görebilir. Sunucu açık bölüme yalnızca özet gönderir: ajanın durumu, yayınlanan videolar, planlanan tarihler, yapılan işin adı. Taslak metin, rapor, iletişim bilgisi ve anahtar gelmez.
+- Herkese açık olan: `public/` klasöründeki dosyalar ve `/api/vitrin` (YouTube kanalımızdaki videolar, çıkmış parçalar). Sunucudan gelen geri kalan her şey giriş ister. Soru botu ajanları yalnızca giriş yapmış ortağa anlatır.
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
 - Arama motorlarına kapalıdır. Google'da çıksın istersen `vercel.json` içindeki `X-Robots-Tag` satırını ve `public/index.html` içindeki `robots` satırını sil.
-- `public/ilk.json`, canlı bilgi gelene kadar gösterilen başlangıç bilgisidir.
 
 ## Yeni parça ekleme
+YouTube kanalına yüklenen video birkaç saat içinde kendiliğinden kayan şeride girer. Sunucuda `yayin.py cikis` ile kaydedilen parça ve linki de çıkış günü kendiliğinden görünür. `public/videolar.json`, sunucudan haber gelmezse gösterilen yedek video listesidir. Kapak resmi için:
+
 `public/parcalar.json` dosyasına bir satır ekle: ad, sanatçı, tarih, Spotify linki ve kapak adresi. En yeni parça en üstte durur.

@@ -1,5 +1,7 @@
 import { get } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
+import { kimGirdi } from '../lib/oturum.js';
+import { vitrin } from '../lib/vitrin.js';
 
 export const maxDuration = 30;
 
@@ -38,29 +40,40 @@ const DURUM = { calisiyor: 'şu an çalışıyor', tamam: 'son işini bitirdi', 
 const adlar = (l) => l.length < 2 ? `1 tane: ${l[0].ad}` : `${l.length} tane, en yenisi ${l[0].ad}, en eskisi ${l.at(-1).ad}, hepsi: ${l.map((p) => p.ad).join(', ')}`;
 const yillar = (l) => [...new Set(l.map((p) => p.tarih.slice(0, 4)))].map((y) => `${y} yılında ${adlar(l.filter((p) => p.tarih.startsWith(y)))}`).join('; ');
 
-async function bilgi() {
-  let d, canli = true;
-  try {
-    const r = await get('durum.json', { access: 'private', useCache: false });
-    d = JSON.parse(await new Response(r.stream).text());
-  } catch {
-    d = await dosya('ilk.json'); canli = false;
-  }
-  const P = await dosya('parcalar.json'), simdi = Date.now();
-  const yayinda = d.videolar.filter((v) => v.durum === 'yayinda' || v.durum === 'kismen');
-  const planli = d.videolar.filter((v) => !yayinda.includes(v));
+const ORTAKLAR = ['Ceyhun Aksoy', 'Engin Türel', 'Serkan Kazanasmaz'];
+const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+
+// Herkesin görebildiği bilgi. Ajanlar, planlar ve yapılan işler buraya yazılmaz.
+async function acikBilgi() {
+  const [tum, v] = await Promise.all([dosya('parcalar.json'), vitrin().catch(() => ({ videolar: [], cikislar: [] }))]);
+  for (const c of v.cikislar) if (!tum.some((p) => p.ad.toLocaleLowerCase('tr') === c.ad.toLocaleLowerCase('tr'))) tum.push({ ...c, kim: c.kim.replace(/ & /g, ', ') });
+  tum.sort((a, b) => b.tarih.localeCompare(a.tarih));
+  const P = tum.filter((p) => p.tarih <= bugun()), yakinda = tum.filter((p) => p.tarih > bugun());
   return [
-    `Şu an: ${saatli(simdi)}.`,
-    canli ? `Bilginin son güncellenmesi: ${saatli(d.guncel)}.` : `Site henüz canlı bağlı değil. Ajan ve yayın bilgisi ${gun(d.guncel)} tarihli.`,
-    'Mendos Records bir müzik şirketi. Üç ortağı var, üçü de DJ: Ceyhun Aksoy, Engin Türel, Serkan Kazanasmaz.',
-    '\nAJANLAR (işleri yapan yapay zekâ yardımcıları):',
-    ...d.ajanlar.map((a) => `- ${a.ad}: ${DURUM[a.durum] || a.durum}. İşi: ${a.ne} Çalışma günü: ${a.gun}.${a.sonraki && new Date(a.sonraki) > simdi ? ` Sıradaki çalışması: ${saatli(a.sonraki)}.` : ''}`),
+    `Şu an: ${saatli(Date.now())}.`,
+    `Mendos Records bir elektronik müzik şirketi. Üç ortağı var, üçü de DJ: ${ORTAKLAR.join(', ')}. Tarzları: deep house, techno, progressive house, dark techno, afro house.`,
+    'İletişim: mendosrecords@gmail.com. Instagram ve TikTok: @mendosrecords. YouTube: @MendosRecords. Parçalar Spotify\'da, linkleri sitedeki Parçalar bölümünde.',
+    ...(yakinda.length ? ['\nYAKINDA ÇIKACAK (henüz çıkmadı):', ...yakinda.map((p) => `- ${p.ad}, ${p.kim}, çıkış günü ${gun(p.tarih)}`)] : []),
     `\nÇIKAN PARÇALAR (${P.length} tane, yeniden eskiye):`,
     ...P.map((p) => `- ${p.ad}, ${p.kim}, ${gun(p.tarih)}`),
     '\nPARÇA SAYILARI (kendin sayma ve sıralama, buradan oku):',
     `- Hepsi: toplam ${adlar(P)}; ${yillar(P)}`,
-    ...['Ceyhun Aksoy', 'Engin Türel', 'Serkan Kazanasmaz'].map((k) => [k, P.filter((p) => p.kim.split(', ').includes(k))]).map(([k, l]) => `- ${k}: toplam ${adlar(l)}; ${yillar(l)}`),
-    `\nYAYINLANAN VİDEOLAR (${yayinda.length} tane):`,
+    ...ORTAKLAR.map((k) => [k, P.filter((p) => p.kim.split(', ').includes(k))]).filter(([, l]) => l.length).map(([k, l]) => `- ${k}: toplam ${adlar(l)}; ${yillar(l)}`),
+    ...(v.videolar.length ? ['\nYOUTUBE VİDEOLARI (yeniden eskiye):', ...v.videolar.map((x) => `- ${x.ad}, ${gun(x.tarih)}`)] : []),
+  ].join('\n');
+}
+
+// Yalnızca giriş yapmış ortağın sorusuna eklenir.
+async function ortakBilgi() {
+  const r = await get('durum.json', { access: 'private', useCache: false });
+  const d = JSON.parse(await new Response(r.stream).text()), simdi = Date.now();
+  const yayinda = d.videolar.filter((v) => v.durum === 'yayinda' || v.durum === 'kismen');
+  const planli = d.videolar.filter((v) => !yayinda.includes(v));
+  return [
+    `\n\nAjan bilgisinin son güncellenmesi: ${saatli(d.guncel)}.`,
+    'AJANLAR (işleri yapan yapay zekâ yardımcıları):',
+    ...d.ajanlar.map((a) => `- ${a.ad}: ${DURUM[a.durum] || a.durum}. İşi: ${a.ne} Çalışma günü: ${a.gun}.${a.sonraki && new Date(a.sonraki) > simdi ? ` Sıradaki çalışması: ${saatli(a.sonraki)}.` : ''}`),
+    `\nTAKVİMDEN YAYINLANAN VİDEOLAR (${yayinda.length} tane):`,
     ...yayinda.map((v) => `- ${v.ad}, ${gun(v.tarih)}, ${Object.keys(v.link || {}).join(', ')}${Object.entries(v.sayi || {}).map(([p, s]) => `, ${p} izlenme ${s.izlenme ?? 'bilinmiyor'}`).join('')}`),
     `\nPLANLANAN VİDEO GÜNLERİ: ${planli.map((v) => gun(v.tarih)).join('; ') || 'yok'}`,
     '\nYAPILAN İŞLER (yeniden eskiye):',
@@ -68,7 +81,7 @@ async function bilgi() {
   ].join('\n');
 }
 
-const KURAL = `Sen Mendos Records sitesindeki soru botusun. Soruları ortaklar, DJ'ler ve ziyaretçiler sorar.
+const kural = (ortak) => `Sen Mendos Records sitesindeki soru botusun. ${ortak ? 'Soruyu şirketin ortaklarından biri soruyor.' : 'Soruları ziyaretçiler, DJ\'ler ve dinleyiciler sorar.'}
 Kurallar:
 - Türkçe, sıcak ve sade yaz. En çok 3 kısa cümle. Liste istenirse adları virgülle say.
 - Yalnızca aşağıdaki BİLGİ bölümünü kullan. Orada olmayan bir şey sorulursa "Bu bilgi sitede yok." de. Sayı, tarih, isim, mekân veya link uydurma.
@@ -98,6 +111,7 @@ export async function POST(request) {
   }
   if (!soru) return cevap({ hata: 'soru boş' }, 400);
 
+  const ortak = await kimGirdi(request).catch(() => false);
   try {
     if (!await hakVar(anahtar)) return cevap({ hata: 'günlük hak' }, 429);
     const r = await fetch(`${OR}/chat/completions`, {
@@ -108,7 +122,7 @@ export async function POST(request) {
         model: MODELLER[0], models: MODELLER.slice(1),
         provider: { max_price: { prompt: 0, completion: 0 } },
         reasoning: { enabled: false }, temperature: 0.2, max_tokens: 500,
-        messages: [{ role: 'system', content: KURAL + await bilgi() }, ...once, { role: 'user', content: soru }],
+        messages: [{ role: 'system', content: kural(ortak) + await acikBilgi() + (ortak ? await ortakBilgi().catch(() => '') : '') }, ...once, { role: 'user', content: soru }],
       }),
     });
     const j = await r.json();

@@ -3,60 +3,51 @@
 <head>
 <meta charset="utf-8">
 <title>Mendos Records</title>
-<meta name="description" content="Mendos Records ajansında bugün kim çalışıyor, ne yayınlandı, ne yapıldı.">
+<meta name="description" content="Mendos Records, üç DJ'in kurduğu elektronik müzik şirketi. Deep house, techno, progressive house, dark techno ve afro house.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="robots" content="noindex">
-<link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="ikon.png">
-<link rel="manifest" href="panel.webmanifest">
-<link rel="stylesheet" href="panel.css">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon.png">
+<link rel="manifest" href="/panel.webmanifest">
+<script src="/yonlendir.js"></script>
+<link rel="stylesheet" href="/panel.css">
 </head>
 <body>
-<div id="panel" hidden>
-  <header>
-    <svg id="pikap" aria-hidden="true" viewBox="0 0 600 600"></svg>
-    <a id="ust-giris" href="#sonuclar">Ortak girişi</a>
-    <h1>Mendos<br>Records</h1>
-    <ul id="kadro">
-      <li><a href="https://open.spotify.com/artist/1deBWJe3fH3i0C1KWBTEjv" target="_blank" rel="noopener noreferrer">Ceyhun Aksoy</a></li>
-      <li><a href="https://open.spotify.com/artist/5W0jcTxLKEgyg6fWXvsVyh" target="_blank" rel="noopener noreferrer">Engin Türel</a></li>
-      <li><a href="https://open.spotify.com/artist/7D3Bvc6ZUrbGdibWPVVPz6" target="_blank" rel="noopener noreferrer">Serkan Kazanasmaz</a></li>
-    </ul>
-    <p id="baslik"></p>
-    <p id="guncel" role="status"></p>
-    <nav><a href="#ajanlar">Ajanlar</a><a href="#parcalar">Parçalar</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a><a href="#sonuclar">Sonuçlar</a></nav>
-    <div id="dalga" aria-hidden="true"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"></svg></div>
-  </header>
-  <main>
-    <section id="ajanlar"><h2>Ajanlar</h2><ol id="ajan-liste"></ol></section>
-    <section id="parcalar"><h2>Çıkan parçalar</h2><ul id="parca-liste"></ul></section>
-    <section id="yayinlar"><h2>Yayınlar</h2><p id="yayin-ozet"></p><ul id="yayin-liste"></ul><div id="plan"><h3>Sıradaki videolar</h3><ol id="plan-liste"></ol></div></section>
-    <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
-    <section id="sonuclar"><h2>Sonuçlar</h2>
-      <div id="giris">
-        <h3>Ortak girişi</h3>
-        <p class="ne">Ajanların bulduğu DJ'ler, fikirler ve mesaj taslakları burada. Yalnızca ortaklar görebilir.</p>
-        <a id="google-giris" href="api/google"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google ile giriş yap</a>
-        <p class="ne">Sana özel giriş linkin varsa onunla da girebilirsin.</p>
-        <p id="giris-not" role="status"></p>
-      </div>
-      <div id="sonuc-ic" hidden><div id="sonuc-liste"></div><button id="cikis" type="button">Çıkış yap</button></div>
-    </section>
-  </main>
-</div>
+<header>
+  <svg id="pikap" aria-hidden="true" viewBox="0 0 600 600"></svg>
+  <a id="ust-giris" href="/ortak/">Ortak girişi</a>
+  <h1>Mendos<br>Records</h1>
+  <ul id="kadro">
+    <li><a href="https://open.spotify.com/artist/1deBWJe3fH3i0C1KWBTEjv" target="_blank" rel="noopener noreferrer">Ceyhun Aksoy</a></li>
+    <li><a href="https://open.spotify.com/artist/5W0jcTxLKEgyg6fWXvsVyh" target="_blank" rel="noopener noreferrer">Engin Türel</a></li>
+    <li><a href="https://open.spotify.com/artist/7D3Bvc6ZUrbGdibWPVVPz6" target="_blank" rel="noopener noreferrer">Serkan Kazanasmaz</a></li>
+  </ul>
+  <p id="baslik">Deep house, techno, progressive house, dark techno, afro house.</p>
+  <nav><a href="#parcalar">Parçalar</a><a href="#akis">Yeni gelenler</a></nav>
+  <div id="dalga" aria-hidden="true"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"></svg></div>
+</header>
+<main>
+  <section id="parcalar" hidden><h2>Çıkan parçalar</h2><ul id="parca-liste"></ul></section>
+  <section id="akis" hidden><div class="akis-ust"><h2>Yeni gelenler</h2><button id="akis-dur" type="button">Durdur</button></div><div id="akis-serit" tabindex="0" role="group" aria-label="Yeni videolar ve parçalar"></div></section>
+</main>
+<footer>
+  <a href="https://www.instagram.com/mendosrecords/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  <a href="https://www.tiktok.com/@mendosrecords" target="_blank" rel="noopener noreferrer">TikTok</a>
+  <a href="https://www.youtube.com/@MendosRecords" target="_blank" rel="noopener noreferrer">YouTube</a>
+  <a href="mailto:mendosrecords@gmail.com">mendosrecords@gmail.com</a>
+</footer>
 <button id="bot-ac" type="button" aria-expanded="false" aria-controls="bot"><span class="minik" aria-hidden="true"></span>Bota sor</button>
 <div id="bot" role="dialog" aria-label="Mendos botu" hidden>
   <div class="bot-ust"><span class="minik" aria-hidden="true"></span><strong>Mendos botu</strong><button id="bot-kapat" type="button">Kapat</button></div>
   <div id="bot-akis" role="log" aria-live="polite" tabindex="0"></div>
-  <div id="bot-hazir"><button type="button">Ne durumdayız?</button><button type="button">Son çıkan parça ne?</button><button type="button">Sırada ne var?</button><button type="button">Ne yayınladık?</button></div>
+  <div id="bot-hazir"><button type="button">Son çıkan parça ne?</button><button type="button">Siz kimsiniz?</button><button type="button">Nereden dinlerim?</button><button type="button">Size nasıl yazarım?</button></div>
   <form id="bot-form"><input id="bot-soru" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Sorunu yaz" placeholder="Sorunu yaz"><button>Sor</button></form>
   <p class="bot-not">Yazdığın soru bir yapay zekâ servisine gider. Kişisel bilgi yazma.</p>
 </div>
-<p id="yukleniyor">Yükleniyor…</p>
-<noscript>Panelin çalışması için JavaScript açık olmalı.</noscript>
-<script src="panel.js"></script>
-<script src="sonuclar.js"></script>
-<script src="bot.js"></script>
+<noscript>Parçaların görünmesi için JavaScript açık olmalı.</noscript>
+<script src="/temel.js"></script>
+<script src="/site.js"></script>
+<script src="/bot.js"></script>
 </body>
 </html>
