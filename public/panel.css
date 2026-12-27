@@ -153,7 +153,12 @@ footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding:0 var(--yan) 110px}foote
 #kapi #giris{margin-top:clamp(48px,14vh,140px)}#giris h1{font-size:clamp(40px,7vw,76px);margin-bottom:16px}
 .ic header h1{font-size:clamp(44px,8vw,112px)}
 
-#gonder-form{display:grid;gap:18px;max-width:560px;justify-items:start}#gonder-form label{display:grid;gap:8px;font-weight:650;width:100%}#gonder-form input{font:inherit;color:var(--sis);min-height:44px;max-width:100%}#gonder-form button{background:var(--ak);color:var(--gece);border:0;border-radius:4px;padding:0 24px;font-weight:750}#gonder-form button:disabled{opacity:.5}#gonder-cubuk{width:100%;height:12px;accent-color:var(--cue)}#gonder-cubuk[hidden]{display:none}#gonder-not{color:var(--sis)}
+#gonder-form,#anahtar-form{display:grid;gap:16px;max-width:560px}
+#gonder-form .sec{display:grid;align-content:center;gap:2px;position:relative;min-height:76px;padding:12px 20px;border:2px dashed #6b6b76;border-radius:10px;font-size:18px;font-weight:700;overflow-wrap:anywhere}#gonder-form .sec:focus-within,#gonder-form .sec:hover{border-color:var(--cue)}
+.sec span{font-size:15px;font-weight:500;color:var(--cue)}.sec span:empty{display:none}.sec input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#gonder-form button,#anahtar-form button{min-height:60px;background:var(--ak);color:var(--gece);border:0;border-radius:10px;font-size:19px;font-weight:750}#gonder-form button:disabled,#anahtar-form button:disabled{opacity:.5}
+#anahtar-form label{display:grid;gap:8px;font-weight:650}#anahtar-form select,#anahtar-form input{font:inherit;font-size:17px;min-height:52px;width:100%;padding:0 14px;background:#000;color:var(--ak);border:1px solid #6b6b76;border-radius:8px}
+#gonder-cubuk{width:100%;height:14px;accent-color:var(--cue)}#gonder-not,#anahtar-not{color:var(--sis)}
 .donem{display:flex;gap:8px;margin-bottom:20px}
 .donem button{background:none;border:1px solid var(--sis);border-radius:4px;padding:0 18px;font-weight:650}.donem [aria-pressed=true]{background:var(--ak);border-color:var(--ak);color:var(--gece)}
 .analiz-kart{background:var(--kasa);border-radius:8px;padding:clamp(16px,2.4vw,28px);margin-bottom:14px}

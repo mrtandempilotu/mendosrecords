@@ -23,15 +23,20 @@
   });
   // Panel açılınca bir kez sorulur.
   globalThis.MENDOS.gonder = async () => {
-    try { const r = await fetch('/api/gonder'), hazir = r.ok && (await r.json()).hazir; $('gonder').hidden = $('gonder-link').hidden = !hazir; } catch { /* bölüm gizli kalır */ }
+    try { const r = await fetch('/api/gonder'), d = r.ok ? await r.json() : {}; $('gonder').hidden = $('gonder-link').hidden = !d.hazir; globalThis.MENDOS.anahtar(d.anahtar); if (d.hazir && location.hash === '#gonder') $('gonder').scrollIntoView(); } catch { /* bölüm gizli kalır */ }
   };
+  // Seçilen dosyanın adı düğmenin üstünde görünür.
+  const adlar = () => { for (const i of [$('gonder-video'), $('gonder-kapak')]) i.previousElementSibling.textContent = i.files[0]?.name || ''; };
+  $('gonder-form').addEventListener('change', adlar);
+  if (globalThis.TelegramWebviewProxy || globalThis.TelegramWebview || /Telegram/.test(navigator.userAgent)) $('telegram-not').hidden = false;
   let surer = false;
   addEventListener('beforeunload', (e) => { if (surer) e.preventDefault(); });
 
   $('gonder-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('gonder-video').files[0], k = $('gonder-kapak').files[0];
-    if (surer || !v) return;
+    if (surer) return;
+    if (!v) { not.textContent = 'Önce videoyu seç.'; return; }
     const vu = uzanti(v, VIDEO), ku = k && uzanti(k, KAPAK);
     if (!vu) { not.textContent = 'Bu dosya MP4 ya da MOV değil.'; return; }
     if (v.size > 300 * MB) { not.textContent = `Video ${Math.round(v.size / MB)} MB. En çok 300 MB olabilir.`; return; }
@@ -45,8 +50,8 @@
       if (k) await yukle(y.kapak, k, KAPAK[ku], () => {});
       await yukle(y.video, v, VIDEO[vu], (o) => { cubuk.value = o * 100; not.textContent = `Yükleniyor, %${Math.floor(o * 100)}. Bitene kadar bu sayfayı açık tut.`; });
       await istek({ bilet: y.bilet, muhur: y.muhur });
-      $('gonder-form').reset();
-      not.textContent = 'Video yüklendi. Birkaç dakika içinde Telegram grubuna düşer, onayı orada verirsiniz.';
+      $('gonder-form').reset(); adlar();
+      not.textContent = 'Video yüklendi. Hermes alınca Telegram grubuna düşer, onayı orada verirsiniz.';
     } catch (h) {
       not.textContent = h.yazi || 'Yüklenemedi. Bağlantını kontrol edip Gönder’e yeniden bas.';
     } finally {

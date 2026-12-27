@@ -12,14 +12,12 @@ export async function POST(request) {
     if (d?.is === 'liste') {
       const l = await listeOku(false);
       if (!l.var) await listeDegistir(() => {});
-      return cevap({ videolar: await Promise.all(l.videolar.map(async (v) => ({ id: v.id, kim: v.kim, ad: v.ad, boyut: v.boyut, video: await indirmeAdresi(videoYolu(v)), kapak: v.kapak ? await indirmeAdresi(kapakYolu(v)) : '' }))) });
+      return cevap({ videolar: await Promise.all(l.videolar.map(async (v) => ({ id: v.id, kim: v.kim, ad: v.ad, boyut: v.boyut, video: await indirmeAdresi(videoYolu(v)), kapak: v.kapak ? await indirmeAdresi(kapakYolu(v)) : '' }))), anahtarlar: l.anahtarlar.map(({ id, yer, parcalar }) => ({ id, yer, parcalar })) });
     }
     if (d?.is === 'sil' && /^[0-9a-f]{32}$/.test(d.id)) {
-      const v = (await listeOku()).videolar.find((x) => x.id === d.id);
-      if (v) {
-        await sil(v);
-        await listeDegistir((l) => { l.videolar = l.videolar.filter((x) => x.id !== v.id); });
-      }
+      const l = await listeOku(), v = l.videolar.find((x) => x.id === d.id), ayri = (x) => x.id !== d.id;
+      if (v) await sil(v);
+      if (v || !l.anahtarlar.every(ayri)) await listeDegistir((y) => { y.videolar = y.videolar.filter(ayri); y.anahtarlar = y.anahtarlar.filter(ayri); });
       return cevap({ tamam: true });
     }
     return cevap({ hata: 'bilinmeyen iş' }, 400);
