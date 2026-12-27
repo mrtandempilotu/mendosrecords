@@ -93,6 +93,16 @@
     for (const [k, ad, birim] of [['ig', "Instagram'da öne çıkanlar", 'beğeni'], ['yt', "YouTube'da öne çıkanlar", 'izlenme']]) {
       if (d.one[k].length) kart.append(acilir(ad, el('ul', 'bulunan', ...d.one[k].map((x) => el('li', '', el('h4', '', dis(x.link, x.yazi || x.tur)), el('p', 'ne', `${x.kim}, ${x.tur}, ${say(x.sayi)} ${birim}. Kendi tipik gönderisinin ${say(x.kat)} katı.`)))), k === 'ig'));
     }
+    const w = d.kelimeler;
+    if (w) {
+      const ic = el('div');
+      if (w.oneri.length) ic.append(el('p', 'oneri', el('strong', '', 'Bizim için öneri: '), w.oneri.map((x) => `#${x}`).join(' ')));
+      for (const [k, ad, on, birim] of [['ig_hashtag', "Instagram hashtag'i", '#', 'Gönderi'], ['yt_hashtag', "YouTube hashtag'i", '#', 'Video'], ['yt_anahtar', 'YouTube anahtar kelimesi', '', 'Video']]) {
+        if (w[k].length) ic.append(tablo([ad, 'Hesap', birim, 'Etkisi'], w[k].map((x) => [on + x.kelime, say(x.hesap), say(x.gonderi), x.kat == null ? '–' : `${say(x.kat)} kat`])));
+      }
+      ic.append(el('p', 'ne', "Etkisi, bu kelimenin geçtiği gönderilerin hesabın tipik gönderisine oranıdır. Neden olduğu kesin değildir. Yalnızca gönderi yazısındaki hashtag'ler sayılır."));
+      kart.append(acilir('Hashtag ve anahtar kelimeler', ic));
+    }
     for (const [k, ad, b, adres] of [['ig', 'Instagram hesapları', ['Takipçi', 'Gönderi', 'Tipik beğeni'], (x) => `https://www.instagram.com/${x.hesap}/`], ['yt', 'YouTube kanalları', ['Abone', 'Video', 'Tipik izlenme'], (x) => `https://www.youtube.com/channel/${x.id}`]]) {
       const boy = (h) => (h.biz ? Infinity : h[k].takipci ?? h[k].abone ?? -1), l = d.hesaplar.filter((h) => h[k]).sort((x, y) => boy(y) - boy(x));
       if (l.length) kart.append(acilir(ad, tablo(['Hesap', ...b], l.map((h) => [h.biz ? el('strong', '', dis(adres(h[k]), h.ad)) : dis(adres(h[k]), h.ad), fark(h[k]), say(h[k].gonderi ?? h[k].video), say(h[k].tipik)]))));
