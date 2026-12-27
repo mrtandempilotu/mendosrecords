@@ -30,12 +30,20 @@
     <h1>Ortak paneli</h1>
     <p id="baslik"></p>
     <p id="guncel" role="status"></p>
-    <nav><a href="#analiz">Analiz</a><a href="#ajanlar">Ajanlar</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a><a href="#toplantilar">Toplantılar</a><a href="#sonuclar">Sonuçlar</a></nav>
+    <nav><a href="#analiz">Analiz</a><a href="#ajanlar">Ajanlar</a><a id="gonder-link" href="#gonder" hidden>Video gönder</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a><a href="#toplantilar">Toplantılar</a><a href="#sonuclar">Sonuçlar</a></nav>
     <div id="dalga" aria-hidden="true"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"></svg></div>
   </header>
   <main>
     <section id="analiz"><h2>Analiz</h2><div id="analiz-ic"></div></section>
     <section id="ajanlar"><h2>Ajanlar</h2><ol id="ajan-liste"></ol></section>
+    <section id="gonder" hidden><h2>Video gönder</h2>
+      <form id="gonder-form">
+        <label>Video <input id="gonder-video" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" required></label>
+        <label>Kapak resmi (istersen) <input id="gonder-kapak" type="file" accept="image/jpeg,image/png"></label>
+        <button>Gönder</button>
+        <progress id="gonder-cubuk" max="100" value="0" aria-label="Yükleme" hidden></progress>
+        <p id="gonder-not" role="status">MP4 ya da MOV, en çok 300 MB. Video önce Telegram grubuna düşer, onay oradan verilir.</p>
+      </form></section>
     <section id="yayinlar"><h2>Yayınlar</h2><p id="yayin-ozet"></p><ul id="yayin-liste"></ul><div id="plan"><h3>Sıradaki videolar</h3><ol id="plan-liste"></ol></div></section>
     <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
     <section id="toplantilar"><h2>Toplantılar ve kararlar</h2><div id="toplanti-ic"></div></section>
@@ -55,6 +63,7 @@
 <script src="/temel.js"></script>
 <script src="/panel.js"></script>
 <script src="/analiz.js"></script>
+<script src="/gonder.js"></script>
 <script src="/toplantilar.js"></script>
 <script src="/sonuclar.js"></script>
 <script src="/bot.js"></script>

@@ -38,3 +38,9 @@ Linkleri sunucudaki `linkler.py` üretir ve bu depoya girmez. Sunucuda ve sitede
 YouTube kanalına yüklenen video birkaç saat içinde kendiliğinden kayan şeride girer. Sunucuda `yayin.py cikis` ile kaydedilen parça ve linki de çıkış günü kendiliğinden görünür. `public/videolar.json`, sunucudan haber gelmezse gösterilen yedek video listesidir. Kapak resmi için:
 
 `public/parcalar.json` dosyasına bir satır ekle: ad, sanatçı, tarih, Spotify linki ve kapak adresi. En yeni parça en üstte durur.
+
+## Video gönderme
+
+- Ortak panelindeki "Video gönder" dosyayı tarayıcıdan doğrudan özel Blob'a yükler (`api/gonder.js`). Hermes sunucusu `api/dagitim.js` ile alır, indirince siler. Bölüm, sunucu ilk kez sorduktan sonra görünür.
+- `api/kapak.js`: Instagram'ın okuyacağı geçici kapak adresi, bir gün sonra silinir.
+- Ücretsiz Blob sınırı (ayda 2.000 yazma/listeleme, 10.000 okuma, 10 GB indirme) aşılırsa bütün panel 30 gün kapanır. Bu yüzden `list()` çağrılmaz, ayda en çok 7 GB video alınır.

@@ -81,7 +81,7 @@
       if (r.ok) {
         const d = await r.json(), yeni = JSON.stringify(d); zaman = Date.now();
         if (yeni !== icerik) { icerik = yeni; goster(d); M.analiz(d.analiz, d.rakipler); M.toplantilar(d.toplantilar); }
-        if ($('panel').hidden) { ekran(true); M.panel.ac(); }
+        if ($('panel').hidden) { ekran(true); M.panel.ac(); M.gonder(); }
         return true;
       }
       if (r.status === 401) ekran(false);

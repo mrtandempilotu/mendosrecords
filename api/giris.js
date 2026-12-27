@@ -1,4 +1,4 @@
-import { cevap } from '../lib/imza.js';
+import { cevap, siteden } from '../lib/imza.js';
 import { googleAdresi, tekSil } from '../lib/google.js';
 import { adresOzeti, cerez, cerezSil, linkOzeti } from '../lib/oturum.js';
 
@@ -9,12 +9,6 @@ function cokMu(ip) {
   const l = (sayac.get(ip) || []).filter((x) => t - x < 60_000);
   l.push(t); sayac.set(ip, l);
   return l.length > 10;
-}
-
-function siteden(request) {
-  const s = request.headers.get('sec-fetch-site');
-  // Eski Safari bu başlığı göndermez, onda Origin'e bakılır.
-  return s ? s === 'same-origin' : request.headers.get('origin') === new URL(request.url).origin;
 }
 
 /** Kişiye özel linkteki anahtarla veya Google'ın verdiği kimlikle giriş. */
