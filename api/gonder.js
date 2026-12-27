@@ -1,7 +1,7 @@
 import { head } from '@vercel/blob';
 import { randomBytes } from 'node:crypto';
 import { cevap, siteden } from '../lib/imza.js';
-import { acikAnahtar, adresi, esit, kimGirdi, muhur } from '../lib/oturum.js';
+import { acikAnahtar, adresi, esit, kimGirdi, muhur, uzunLink } from '../lib/oturum.js';
 import { AYLIK, EN_BUYUK, kapakYolu, listeDegistir, listeOku, videoYolu, yuklemeAdresi } from '../lib/dagitim.js';
 
 const VIDEO = { mp4: 'video/mp4', mov: 'video/quicktime' }, KAPAK = { jpg: 'image/jpeg', png: 'image/png' };
@@ -15,7 +15,7 @@ export async function GET(request) {
   try {
     const ozet = await kimGirdi(request);
     if (!ozet) return cevap({ hata: 'giriş gerekli' }, 401);
-    return cevap({ hazir: (await listeOku(false)).var, anahtar: await acikAnahtar(ozet) });
+    return cevap({ hazir: (await listeOku(false)).var, anahtar: await acikAnahtar(ozet), uzun: await uzunLink(ozet) });
   } catch (e) {
     console.error('gönder:', e.message);
     return cevap({ hata: 'şu an olmuyor' }, 502);
