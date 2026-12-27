@@ -32,7 +32,7 @@ Linkleri sunucudaki `linkler.py` üretir ve bu depoya girmez. Sunucuda ve sitede
 ## Bilmen gerekenler
 - Herkese açık olan: `public/` klasöründeki dosyalar ve `/api/vitrin` (YouTube kanalımızdaki videolar, çıkmış parçalar). Sunucudan gelen geri kalan her şey giriş ister. Soru botu ajanları yalnızca giriş yapmış ortağa anlatır.
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
-- Arama motorlarına kapalıdır. Google'da çıksın istersen `vercel.json` içindeki `X-Robots-Tag` satırını ve `public/index.html` içindeki `robots` satırını sil.
+- Ana sayfa Google aramalarına açıktır (`public/robots.txt`, `public/sitemap.xml`). `/ortak/` ve `/api/` kapalıdır: `vercel.json` içindeki `X-Robots-Tag` ve `public/ortak/index.html` içindeki `robots` satırı kalmalı.
 
 ## Yeni parça ekleme
 YouTube kanalına yüklenen video birkaç saat içinde kendiliğinden kayan şeride girer. Sunucuda `yayin.py cikis` ile kaydedilen parça ve linki de çıkış günü kendiliğinden görünür. `public/videolar.json`, sunucudan haber gelmezse gösterilen yedek video listesidir. Kapak resmi için:
