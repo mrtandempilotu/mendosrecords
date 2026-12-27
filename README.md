@@ -42,7 +42,7 @@ YouTube kanalına yüklenen video birkaç saat içinde kendiliğinden kayan şer
 ## Video gönderme
 
 - Ortak panelindeki "Video gönder" dosyayı tarayıcıdan doğrudan özel Blob'a yükler (`api/gonder.js`). Hermes sunucusu `api/dagitim.js` ile alır, indirince siler. Bölüm, sunucu ilk kez sorduktan sonra görünür.
-- "Anahtar ekle" yalnızca Hermes sunucusunun izin verdiği kişiye görünür. Değer tarayıcıda sunucunun açık anahtarıyla (RSA-OAEP) şifrelenir, site yalnızca şifreli parçaları taşır.
+- "Anahtar ekle" yalnızca `/ortak/#anahtar` adresinde ve Hermes sunucusunun izin verdiği kişiye görünür. Değer tarayıcıda sunucunun açık anahtarıyla (RSA-OAEP) şifrelenir, site yalnızca şifreli parçaları taşır.
 - Uzun videolar siteden geçmez: panel, giriş yapan ortağa Hermes sunucusundaki yükleme sayfasının 24 saatlik imzalı linkini verir. Sunucu bu yolu açmadıysa düğme görünmez.
 - `api/kapak.js`: Instagram'ın okuyacağı geçici kapak adresi, bir gün sonra silinir.
 - Ücretsiz Blob sınırı (ayda 2.000 yazma/listeleme, 10.000 okuma, 10 GB indirme) aşılırsa bütün panel 30 gün kapanır. Bu yüzden `list()` çağrılmaz, ayda en çok 7 GB video alınır.

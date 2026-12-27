@@ -1,9 +1,9 @@
-// Telefondan anahtar ekleme. Değer bu sayfadan çıkmadan Hermes sunucusunun açık anahtarıyla şifrelenir.
+// Telefondan anahtar ekleme. Yalnızca /ortak/#anahtar adresiyle açılınca görünür, bağlantı yenilenecekken kullanılır. Değer bu sayfadan çıkmadan Hermes sunucusunun açık anahtarıyla şifrelenir.
 {
   const $ = (id) => document.getElementById(id);
   const form = $('anahtar-form'), not = $('anahtar-not'), kutu = $('anahtar-deger'), dugme = form.querySelector('button');
   let acik = '';
-  globalThis.MENDOS.anahtar = (a) => { acik = a || ''; kutu.value = ''; $('anahtar').hidden = !acik; };
+  globalThis.MENDOS.anahtar = (a) => { acik = a || ''; kutu.value = ''; $('anahtar').hidden = !acik || location.hash !== '#anahtar'; if (!$('anahtar').hidden) $('anahtar').scrollIntoView(); };
 
   async function sifrele(yazi) {
     const k = await crypto.subtle.importKey('spki', Uint8Array.from(atob(acik), (c) => c.charCodeAt(0)), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);

@@ -1,4 +1,4 @@
-// Ortak panelinden video gönderme. Dosya doğrudan depoya yüklenir, oradan Hermes sunucusu alıp Telegram grubuna düşürür.
+// Ortak panelinden video gönderme. Hermes sunucusunun yükleme sayfası açıksa yalnızca onun düğmesi görünür, aşağıdaki form yedektir. Dosya doğrudan depoya yüklenir, oradan Hermes sunucusu alıp Telegram grubuna düşürür.
 {
   const $ = (id) => document.getElementById(id);
   const not = $('gonder-not'), cubuk = $('gonder-cubuk'), dugme = $('gonder-form').querySelector('button');
@@ -23,7 +23,7 @@
   });
   // Panel açılınca bir kez sorulur.
   globalThis.MENDOS.gonder = async () => {
-    try { const r = await fetch('/api/gonder'), d = r.ok ? await r.json() : {}; $('gonder').hidden = $('gonder-link').hidden = !d.hazir && !d.uzun; globalThis.MENDOS.anahtar(d.anahtar); $('gonder-uzun').hidden = !d.uzun; if (d.uzun) $('gonder-uzun').firstChild.href = d.uzun; if (d.hazir && location.hash === '#gonder') $('gonder').scrollIntoView(); } catch { /* bölüm gizli kalır */ }
+    try { const r = await fetch('/api/gonder'), d = r.ok ? await r.json() : {}; $('gonder').hidden = $('gonder-link').hidden = !d.hazir && !d.uzun; globalThis.MENDOS.anahtar(d.anahtar); $('gonder-uzun').hidden = !d.uzun; $('gonder-form').hidden = Boolean(d.uzun); if (d.uzun) $('gonder-uzun').firstChild.href = d.uzun; if (d.hazir && location.hash === '#gonder') $('gonder').scrollIntoView(); } catch { /* bölüm gizli kalır */ }
   };
   // Seçilen dosyanın adı düğmenin üstünde görünür.
   const adlar = () => { for (const i of [$('gonder-video'), $('gonder-kapak')]) i.previousElementSibling.textContent = i.files[0]?.name || ''; };
@@ -39,7 +39,7 @@
     if (!v) { not.textContent = 'Önce videoyu seç.'; return; }
     const vu = uzanti(v, VIDEO), ku = k && uzanti(k, KAPAK);
     if (!vu) { not.textContent = 'Bu dosya MP4 ya da MOV değil.'; return; }
-    if (v.size > 300 * MB) { not.textContent = $('gonder-uzun').hidden ? `Video ${Math.round(v.size / MB)} MB. En çok 300 MB olabilir.` : 'Bu video büyük. Aşağıdaki “Uzun video yükle” düğmesine bas.'; return; }
+    if (v.size > 300 * MB) { not.textContent = `Video ${Math.round(v.size / MB)} MB. En çok 300 MB olabilir.`; return; }
     if (k && (!ku || k.size > 10 * MB)) { not.textContent = 'Kapak JPG ya da PNG olmalı, en çok 10 MB.'; return; }
     surer = true; dugme.disabled = true; cubuk.hidden = false; cubuk.value = 0;
     not.textContent = 'Yükleniyor. Bitene kadar bu sayfayı açık tut.';
