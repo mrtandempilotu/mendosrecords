@@ -32,12 +32,14 @@ Linkleri sunucudaki `linkler.py` üretir ve bu depoya girmez. Sunucuda ve sitede
 ## Bilmen gerekenler
 - Herkese açık olan: `public/` klasöründeki dosyalar ve `/api/vitrin` (YouTube kanalımızdaki videolar, çıkmış parçalar). Sunucudan gelen geri kalan her şey giriş ister. Soru botu ajanları yalnızca giriş yapmış ortağa anlatır.
 - Sayfa sunucuya bağlanmaz, bilgiyi sunucu gönderir. Sayfadan hiçbir ajan çalıştırılamaz veya değiştirilemez.
-- Ana sayfa Google aramalarına açıktır (`public/robots.txt`, `public/sitemap.xml`). `/ortak/` ve `/api/` kapalıdır: `vercel.json` içindeki `X-Robots-Tag` ve `public/ortak/index.html` içindeki `robots` satırı kalmalı.
+- Aramalara açık sayfalar (ana sayfa, `/parcalar/...`, `/sanatcilar/...`, `/hakkinda/`, `/en/`) ve `sitemap.xml` depoda durmaz: Vercel her yayında `node sayfalar/uret.js` ile `public/parcalar.json` ve `sayfalar/ana.html` dosyalarından üretir. Ana sayfayı `sayfalar/ana.html` içinde değiştir. Yerelde bakmak için önce bu komutu çalıştır.
+- `public/c039af2ba65a21a1a2153dce1ee74659.txt` IndexNow (Bing) doğrulama dosyasıdır, gizli değildir, silme.
+- `/ortak/` ve `/api/` kapalıdır: `vercel.json` içindeki `X-Robots-Tag` ve `public/ortak/index.html` içindeki `robots` satırı kalmalı.
 
 ## Yeni parça ekleme
 YouTube kanalına yüklenen video birkaç saat içinde kendiliğinden kayan şeride girer. Sunucuda `yayin.py cikis` ile kaydedilen parça ve linki de çıkış günü kendiliğinden görünür. `public/videolar.json`, sunucudan haber gelmezse gösterilen yedek video listesidir. Kapak resmi için:
 
-`public/parcalar.json` dosyasına bir satır ekle: ad, sanatçı, tarih, Spotify linki ve kapak adresi. En yeni parça en üstte durur.
+`public/parcalar.json` dosyasına bir satır ekle: ad, sanatçı, tarih, Spotify linki ve kapak adresi. İstersen `sure` (saniye) ve `tur` (yalnızca kesin biliniyorsa). Parçanın kendi sayfası ve site haritasındaki satırı kendiliğinden oluşur. Ad değişirse sayfa adresi de değişir.
 
 ## Video gönderme
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": "node sayfalar/uret.js",
   "outputDirectory": "public",
   "functions": { "api/sor.js": { "maxDuration": 30, "includeFiles": "public/parcalar.json" } },
   "headers": [

@@ -19,10 +19,17 @@
     if (fark === 0) return 'Bugün çıktı';
     return fark > -30 ? 'Yeni çıktı' : new Intl.DateTimeFormat('tr', { timeZone: TZ, month: 'long', year: 'numeric' }).format(tarihten(x.tarih));
   }
+  // Parçalar sayfada hazır gelir (sayfalar/uret.js). Burada yalnızca çıkış yazısı güncellenir ve sunucudan gelen yeni parçalar eklenir.
   function parcalar(l) {
+    const hazir = new Map([...$('parca-liste').children].map((li) => [li.dataset.ad, li]));
     $('parca-liste').replaceChildren(...l.map((x) => {
-      const ic = [el('div', 'zarf', el('div', 'disk'), kapak(x, 'zarf-kapak')), el('h3', '', x.ad), el('p', 'ne', kimler(x.kim)),
-        el('p', (Date.now() - tarihten(x.tarih)) / 864e5 < 30 ? 'cikis yeni' : 'cikis', neZaman(x))];
+      const yeni = (Date.now() - tarihten(x.tarih)) / 864e5 < 30, li = hazir.get(x.ad);
+      if (li) {
+        const c = li.querySelector('.cikis');
+        c.textContent = neZaman(x); c.classList.toggle('yeni', yeni);
+        return li;
+      }
+      const ic = [el('div', 'zarf', el('div', 'disk'), kapak(x, 'zarf-kapak')), el('h3', '', x.ad), el('p', 'ne', kimler(x.kim)), el('p', yeni ? 'cikis yeni' : 'cikis', neZaman(x))];
       return el('li', '', https(x.link) ? link(x.link, ...ic, el('p', 'dinle', dinle(x.link))) : el('div', '', ...ic));
     }));
     $('parcalar').hidden = !l.length;
@@ -69,5 +76,5 @@
     yaz();
   }
 
-  M.vitrin.then(() => { const l = M.parcalar(); parcalar(l); akis(l); });
+  M.vitrin.then(() => { const l = M.parcalar(); if (l.length) parcalar(l); akis(l); });
 }
