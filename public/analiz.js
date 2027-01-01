@@ -72,6 +72,7 @@
   function bolum(b, d) {
     const o = sayilar(b, d), adres = b.link?.(d), eskidi = d.zaman && Date.now() - new Date(d.zaman) > (b.bayat || 6) * 36e5;
     const kart = el('article', 'analiz-kart', logolu(b.logo, adres ? dis(adres, b.ad) : b.ad));
+    if (b.k === 'tt') kart.id = 'tiktok';
     const cizim = el('div'), ciz = () => cizim.replaceChildren(grafik(o.find((x) => x.k === secili[b.k])));
     kart.append(el('div', 'olculer', ...o.map((x) => {
       const t = el('button', '', el('span', '', x.ad), el('strong', '', say(x.buyuk)), el('small', '', x.alt));
@@ -130,13 +131,16 @@
     return kart;
   }
 
+  // Menüdeki TikTok düğmesi buraya iner. Veri yokken de boşa düşmez.
+  const tiktokYok = () => { const kart = el('article', 'analiz-kart', logolu('tiktok', 'TikTok'), el('p', 'ne', 'Henüz veri yok.')); kart.id = 'tiktok'; return kart; };
+
   function ciz() {
-    if (!veri) return kok.replaceChildren(el('p', 'ne', 'Sayılar henüz gelmedi. Sunucu iki saatte bir gönderir.'), ...(rakip ? [rakipler(rakip)] : []));
+    if (!veri) return kok.replaceChildren(el('p', 'ne', 'Sayılar henüz gelmedi. Sunucu iki saatte bir gönderir.'), tiktokYok(), ...(rakip ? [rakipler(rakip)] : []));
     const secim = el('div', 'donem', ...[7, 28].map((n) => { const t = el('button', '', `Son ${n} gün`); t.type = 'button'; t.setAttribute('aria-pressed', String(n === donem)); t.addEventListener('click', () => { donem = n; ciz(); kok.querySelector('.donem [aria-pressed=true]').focus(); }); return t; }));
     secim.setAttribute('role', 'group'); secim.setAttribute('aria-label', 'Dönem');
-    kok.replaceChildren(secim, ...BOLUM.filter((b) => veri[b.k]).map((b) => bolum(b, veri[b.k])), ...(veri.parca?.liste?.length ? [parcalar(veri.parca)] : []), ...(rakip ? [rakipler(rakip)] : []),
+    kok.replaceChildren(secim, ...BOLUM.filter((b) => veri[b.k] || b.k === 'tt').map((b) => veri[b.k] ? bolum(b, veri[b.k]) : tiktokYok()), ...(veri.parca?.liste?.length ? [parcalar(veri.parca)] : []), ...(rakip ? [rakipler(rakip)] : []),
       el('p', 'ne', `Sayılar iki saatte bir Instagram, YouTube ve Google’dan okunur. Instagram ve Google son iki günü sonradan tamamlayabilir. ${veri.tt ? 'TikTok sayıları Buffer üzerinden gelir. Spotify' : 'TikTok ve Spotify'} henüz bağlı değil.`));
   }
-  M.analiz = (d, r) => { veri = d || null; rakip = r || null; ciz(); };
+  M.analiz = (d, r) => { veri = d || null; rakip = r || null; const ilk = !document.getElementById('tiktok'); ciz(); if (ilk && location.hash === '#tiktok') requestAnimationFrame(() => document.getElementById('tiktok')?.scrollIntoView()); };   // panel bu işten hemen sonra görünür olur
   M.analizSil = () => { veri = rakip = null; kok.replaceChildren(); };
 }
