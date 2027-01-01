@@ -28,9 +28,11 @@
     { k: 'ig', ad: 'Instagram', logo: 'instagram', link: (d) => d.ad && `https://www.instagram.com/${d.ad}/`, hedef: 'takipçi', olcu: [
       ['takipci', 'Takipçi', true], ['erisim', 'Ulaşılan kişi'], ['izlenme', 'İzlenme'], ['begeni', 'Beğeni'], ['profil', 'Profile bakan'], ['yorum', 'Yorum'], ['paylasim', 'Paylaşım'], ['kaydetme', 'Kaydetme']] },
     { k: 'yt', ad: 'YouTube kanalımız', logo: 'youtube', link: () => 'https://www.youtube.com/@MendosRecords', hedef: 'abone', olcu: [['abone', 'Abone', true], ['izlenme', 'Toplam izlenme', true]] },
+    { k: 'tt', ad: 'TikTok', logo: 'tiktok', bayat: 30, link: (d) => /^[\w.]+$/.test(d.ad || '') && `https://www.tiktok.com/@${d.ad}`, olcu: [
+      ['izlenme', 'İzlenme', true], ['begeni', 'Beğeni', true], ['yorum', 'Yorum', true], ['paylasim', 'Paylaşım', true], ['video', 'Video', true]] },
     { k: 'arama', ad: 'Google araması', logo: 'google', olcu: [['gorunme', 'Aramada görünme'], ['tik', 'Siteye tıklama']] },
   ];
-  const secili = { ig: 'takipci', yt: 'abone', arama: 'gorunme' };
+  const secili = { ig: 'takipci', yt: 'abone', tt: 'izlenme', arama: 'gorunme' };
   let veri = null, rakip = null, donem = 7;
 
   function sayilar(b, d) {
@@ -68,7 +70,7 @@
   const acilir = (ad, ic, acik) => { const d = el('details', 'rapor', el('summary', '', ad), ic); d.open = Boolean(acik); return d; };
 
   function bolum(b, d) {
-    const o = sayilar(b, d), adres = b.link?.(d), eskidi = d.zaman && Date.now() - new Date(d.zaman) > 6 * 36e5;
+    const o = sayilar(b, d), adres = b.link?.(d), eskidi = d.zaman && Date.now() - new Date(d.zaman) > (b.bayat || 6) * 36e5;
     const kart = el('article', 'analiz-kart', logolu(b.logo, adres ? dis(adres, b.ad) : b.ad));
     const cizim = el('div'), ciz = () => cizim.replaceChildren(grafik(o.find((x) => x.k === secili[b.k])));
     kart.append(el('div', 'olculer', ...o.map((x) => {
@@ -81,10 +83,11 @@
     const kalan = b.hedef && d.hedef ? d.hedef - d[b.olcu[0][0]] : 0;
     if (kalan > 0) kart.append(el('p', 'hedef', `Sıradaki hedef ${say(d.hedef)} ${b.hedef}, ${say(kalan)} kişi kaldı.`));
     if (b.k === 'arama' && !d.toplam?.[28]?.gorunme) kart.append(el('p', 'ne', 'Site Google aramasına 27 Aralık’ta açıldı. İlk sayıların gelmesi birkaç günü bulabilir.'));
+    if (b.k === 'tt') kart.append(el('p', 'ne', `Sayılar, paylaştığımız ${say(d.video)} videonun toplamıdır ve günde bir yenilenir.${d.guncel ? ` Son yenilenme: ${an(d.guncel)}.` : ''} Takipçi sayısı bu bağlantıdan gelmiyor.`));
     if (d.sorun) kart.append(el('p', 'uyari', 'Instagram erişim sayılarını şu an vermiyor.'));
     if (eskidi) kart.append(el('p', 'uyari', `Bu sayılar yenilenemiyor. Son okuma: ${an(d.zaman)}.`));
     if (d.son?.length) kart.append(acilir('Gönderiler', el('ul', 'bulunan', ...d.son.map((x) => el('li', 'kapakli', b.k === 'yt' ? kapak(ytKapak(x.link), true) : kapak(igKapak(x.kapak)), el('div', '', el('h4', '', dis(x.link, x.ad || 'Gönderi')),
-      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`)].join(', ')))))), true));
+      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`), ...(b.k === 'tt' && x.izlenme === undefined ? ['sayısı henüz gelmedi'] : [])].join(', ')))))), true));
     if (d.kelime?.length) kart.append(acilir('Aranan kelimeler', tablo(['Kelime', 'Görünme', 'Tıklama'], d.kelime.map((x) => [x.ad, say(x.gorunme), say(x.tik)]))));
     kart.append(acilir('Gün gün sayılar', tablo(['Gün', ...o.map((x) => x.ad)], gunler(donem).map((t, i) => [gun(t), ...o.map((x) => say(x.dizi[i][1]))]).reverse())));
     return kart;
@@ -132,7 +135,7 @@
     const secim = el('div', 'donem', ...[7, 28].map((n) => { const t = el('button', '', `Son ${n} gün`); t.type = 'button'; t.setAttribute('aria-pressed', String(n === donem)); t.addEventListener('click', () => { donem = n; ciz(); kok.querySelector('.donem [aria-pressed=true]').focus(); }); return t; }));
     secim.setAttribute('role', 'group'); secim.setAttribute('aria-label', 'Dönem');
     kok.replaceChildren(secim, ...BOLUM.filter((b) => veri[b.k]).map((b) => bolum(b, veri[b.k])), ...(veri.parca?.liste?.length ? [parcalar(veri.parca)] : []), ...(rakip ? [rakipler(rakip)] : []),
-      el('p', 'ne', 'Sayılar iki saatte bir Instagram, YouTube ve Google’dan okunur. Instagram ve Google son iki günü sonradan tamamlayabilir. TikTok ve Spotify henüz bağlı değil.'));
+      el('p', 'ne', `Sayılar iki saatte bir Instagram, YouTube ve Google’dan okunur. Instagram ve Google son iki günü sonradan tamamlayabilir. ${veri.tt ? 'TikTok sayıları Buffer üzerinden gelir. Spotify' : 'TikTok ve Spotify'} henüz bağlı değil.`));
   }
   M.analiz = (d, r) => { veri = d || null; rakip = r || null; ciz(); };
   M.analizSil = () => { veri = rakip = null; kok.replaceChildren(); };
