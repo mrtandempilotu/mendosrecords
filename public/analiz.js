@@ -8,12 +8,27 @@
   const gunler = (n) => Array.from({ length: n }, (_, i) => new Date(Date.parse(bugun() + 'T12:00:00Z') - (n - 1 - i) * 864e5).toISOString().slice(0, 10));
   const dis = (u, ad) => { if (!/^https:\/\//.test(u || '')) return el('span', '', ad); const a = el('a', '', ad); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
 
+  // Logo ve kapak süstür, adı hep yanında yazar; bu yüzden alt metni boştur.
+  const logolu = (ad, ic) => { const r = el('img'); r.src = `/logo/${ad}.svg`; r.alt = ''; return el('h3', 'logolu', r, el('span', '', ic)); };
+  // YouTube kapağı video numarasıyla bulunur. Instagram kapağı sunucudan küçük resim olarak gelir. Resim yoksa ya da açılmazsa kutu kalır.
+  const ytKapak = (u) => { const no = /^https:\/\/(?:www\.youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(u || '')?.[1]; return no && `https://i.ytimg.com/vi/${no}/mqdefault.jpg`; };
+  const igKapak = (u) => /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(u || '') && u;
+  const kapak = (u, yatay) => {
+    const kutu = el('span', yatay ? 'kapak yatay' : 'kapak'), yok = () => { kutu.classList.add('bos'); kutu.replaceChildren('kapak yok'); };
+    if (!u) { yok(); return kutu; }
+    const r = el('img'); r.alt = ''; r.loading = 'lazy'; r.decoding = 'async'; r.referrerPolicy = 'no-referrer';
+    r.addEventListener('error', yok);
+    r.addEventListener('load', () => { if (yatay && r.naturalWidth <= 120) yok(); });      // YouTube olmayan video için 120 piksellik gri resim verir
+    r.src = u; kutu.append(r);
+    return kutu;
+  };
+
   // birikim: o günkü toplam (takipçi gibi). Diğerleri o güne ait sayıdır ve dönem toplamı ayrıca gelir.
   const BOLUM = [
-    { k: 'ig', ad: 'Instagram', link: (d) => d.ad && `https://www.instagram.com/${d.ad}/`, hedef: 'takipçi', olcu: [
+    { k: 'ig', ad: 'Instagram', logo: 'instagram', link: (d) => d.ad && `https://www.instagram.com/${d.ad}/`, hedef: 'takipçi', olcu: [
       ['takipci', 'Takipçi', true], ['erisim', 'Ulaşılan kişi'], ['izlenme', 'İzlenme'], ['begeni', 'Beğeni'], ['profil', 'Profile bakan'], ['yorum', 'Yorum'], ['paylasim', 'Paylaşım'], ['kaydetme', 'Kaydetme']] },
-    { k: 'yt', ad: 'YouTube kanalımız', link: () => 'https://www.youtube.com/@MendosRecords', hedef: 'abone', olcu: [['abone', 'Abone', true], ['izlenme', 'Toplam izlenme', true]] },
-    { k: 'arama', ad: 'Google araması', olcu: [['gorunme', 'Aramada görünme'], ['tik', 'Siteye tıklama']] },
+    { k: 'yt', ad: 'YouTube kanalımız', logo: 'youtube', link: () => 'https://www.youtube.com/@MendosRecords', hedef: 'abone', olcu: [['abone', 'Abone', true], ['izlenme', 'Toplam izlenme', true]] },
+    { k: 'arama', ad: 'Google araması', logo: 'google', olcu: [['gorunme', 'Aramada görünme'], ['tik', 'Siteye tıklama']] },
   ];
   const secili = { ig: 'takipci', yt: 'abone', arama: 'gorunme' };
   let veri = null, rakip = null, donem = 7;
@@ -54,7 +69,7 @@
 
   function bolum(b, d) {
     const o = sayilar(b, d), adres = b.link?.(d), eskidi = d.zaman && Date.now() - new Date(d.zaman) > 6 * 36e5;
-    const kart = el('article', 'analiz-kart', el('h3', '', adres ? dis(adres, b.ad) : b.ad));
+    const kart = el('article', 'analiz-kart', logolu(b.logo, adres ? dis(adres, b.ad) : b.ad));
     const cizim = el('div'), ciz = () => cizim.replaceChildren(grafik(o.find((x) => x.k === secili[b.k])));
     kart.append(el('div', 'olculer', ...o.map((x) => {
       const t = el('button', '', el('span', '', x.ad), el('strong', '', say(x.buyuk)), el('small', '', x.alt));
@@ -68,8 +83,8 @@
     if (b.k === 'arama' && !d.toplam?.[28]?.gorunme) kart.append(el('p', 'ne', 'Site Google aramasına 27 Aralık’ta açıldı. İlk sayıların gelmesi birkaç günü bulabilir.'));
     if (d.sorun) kart.append(el('p', 'uyari', 'Instagram erişim sayılarını şu an vermiyor.'));
     if (eskidi) kart.append(el('p', 'uyari', `Bu sayılar yenilenemiyor. Son okuma: ${an(d.zaman)}.`));
-    if (d.son?.length) kart.append(acilir('Gönderiler', el('ul', 'bulunan', ...d.son.map((x) => el('li', '', el('h4', '', dis(x.link, x.ad || 'Gönderi')),
-      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`)].join(', '))))), true));
+    if (d.son?.length) kart.append(acilir('Gönderiler', el('ul', 'bulunan', ...d.son.map((x) => el('li', 'kapakli', b.k === 'yt' ? kapak(ytKapak(x.link), true) : kapak(igKapak(x.kapak)), el('div', '', el('h4', '', dis(x.link, x.ad || 'Gönderi')),
+      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`)].join(', ')))))), true));
     if (d.kelime?.length) kart.append(acilir('Aranan kelimeler', tablo(['Kelime', 'Görünme', 'Tıklama'], d.kelime.map((x) => [x.ad, say(x.gorunme), say(x.tik)]))));
     kart.append(acilir('Gün gün sayılar', tablo(['Gün', ...o.map((x) => x.ad)], gunler(donem).map((t, i) => [gun(t), ...o.map((x) => say(x.dizi[i][1]))]).reverse())));
     return kart;
@@ -79,9 +94,9 @@
     const ust = Math.max(1, ...d.liste.map((x) => x.izlenme));
     const sira = (l) => el('ol', 'siralama', ...l.map((x) => {
       const c = el('i'); c.style.width = `${x.izlenme / ust * 100}%`;
-      return el('li', '', el('div', '', dis(x.link, x.ad), el('strong', '', say(x.izlenme))), el('div', 'cizgi', c), el('p', 'ne', `${x.kim}, ${say(x.begeni)} beğeni`));
+      return el('li', 'kapakli', kapak(ytKapak(x.link), true), el('div', '', el('div', 'satir', dis(x.link, x.ad), el('strong', '', say(x.izlenme))), el('div', 'cizgi', c), el('p', 'ne', `${x.kim}, ${say(x.begeni)} beğeni`)));
     }));
-    return el('article', 'analiz-kart', el('h3', '', "Parçalarımız YouTube'da"), el('p', 'ne', `Toplam ${say(d.izlenme)} izlenme, ${d.liste.length} parça. Sayılar ${gun(d.tarih)} tarihli, parçaların çıktığı bütün kanallar dahil.`),
+    return el('article', 'analiz-kart', logolu('youtube', "Parçalarımız YouTube'da"), el('p', 'ne', `Toplam ${say(d.izlenme)} izlenme, ${d.liste.length} parça. Sayılar ${gun(d.tarih)} tarihli, parçaların çıktığı bütün kanallar dahil.`),
       sira(d.liste.slice(0, 5)), d.liste.length > 5 ? acilir('Diğer parçalar', sira(d.liste.slice(5))) : null);
   }
 
@@ -91,7 +106,7 @@
     const fark = (x) => say(x.takipci ?? x.abone) + (x.fark ? ` (${isaretli(x.fark)})` : '');
     if (d.dersler.length) kart.append(el('ul', 'dersler', ...d.dersler.map((x) => el('li', '', x))));
     for (const [k, ad, birim] of [['ig', "Instagram'da öne çıkanlar", 'beğeni'], ['yt', "YouTube'da öne çıkanlar", 'izlenme']]) {
-      if (d.one[k].length) kart.append(acilir(ad, el('ul', 'bulunan', ...d.one[k].map((x) => el('li', '', el('h4', '', dis(x.link, x.yazi || x.tur)), el('p', 'ne', `${x.kim}, ${x.tur}, ${say(x.sayi)} ${birim}. Kendi tipik gönderisinin ${say(x.kat)} katı.`)))), k === 'ig'));
+      if (d.one[k].length) kart.append(acilir(ad, el('ul', 'bulunan', ...d.one[k].map((x) => { const ic = [el('h4', '', dis(x.link, x.yazi || x.tur)), el('p', 'ne', `${x.kim}, ${x.tur}, ${say(x.sayi)} ${birim}. Kendi tipik gönderisinin ${say(x.kat)} katı.`)]; return k === 'yt' ? el('li', 'kapakli', kapak(ytKapak(x.link), true), el('div', '', ...ic)) : el('li', '', ...ic); })), k === 'ig'));
     }
     const w = d.kelimeler;
     if (w) {
