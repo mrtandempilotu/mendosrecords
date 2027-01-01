@@ -21,9 +21,9 @@
     x.onerror = x.onabort = () => olmadi(new Error(''));
     x.send(dosya);
   });
-  // Panel açılınca bir kez sorulur. YouTube paneli yükleme sayfasıyla aynı sunucuda durur ve aynı kişiye özel linkle açılır.
+  // Panel açılınca bir kez sorulur. YouTube paneli yükleme sayfasıyla aynı sunucuda durur ve aynı kişiye özel linkle açılır. Instagram düğmesi aynı paneli kendi bölümüyle açar.
   globalThis.MENDOS.gonder = async () => {
-    try { const r = await fetch('/api/gonder'), d = r.ok ? await r.json() : {}; $('gonder').hidden = $('gonder-link').hidden = !d.hazir && !d.uzun; globalThis.MENDOS.anahtar(d.anahtar); $('gonder-uzun').hidden = !d.uzun; $('gonder-form').hidden = Boolean(d.uzun); if (d.uzun) $('gonder-uzun').firstChild.href = d.uzun; $('youtube-link').hidden = !d.uzun; if (d.uzun) $('youtube-link').href = d.uzun.replace('/#', '/youtube/#'); if (d.hazir && location.hash === '#gonder') $('gonder').scrollIntoView(); } catch { /* bölüm gizli kalır */ }
+    try { const r = await fetch('/api/gonder'), d = r.ok ? await r.json() : {}; $('gonder').hidden = $('gonder-link').hidden = !d.hazir && !d.uzun; globalThis.MENDOS.anahtar(d.anahtar); $('gonder-uzun').hidden = !d.uzun; $('gonder-form').hidden = Boolean(d.uzun); if (d.uzun) $('gonder-uzun').firstChild.href = d.uzun; $('youtube-link').hidden = $('instagram-link').hidden = !d.uzun; if (d.uzun) { const yt = d.uzun.replace('/#', '/youtube/#'); $('youtube-link').href = yt; $('instagram-link').href = yt + '&instagram'; } if (d.hazir && location.hash === '#gonder') $('gonder').scrollIntoView(); } catch { /* bölüm gizli kalır */ }
   };
   // Seçilen dosyanın adı düğmenin üstünde görünür.
   const adlar = () => { for (const i of [$('gonder-video'), $('gonder-kapak')]) i.previousElementSibling.textContent = i.files[0]?.name || ''; };
