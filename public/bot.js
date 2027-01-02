@@ -21,7 +21,17 @@
   const parcaLink = (p) => ({ ad: `${p.ad}, ${M.dinle(p.link)}`, url: p.link });
   const linkli = (l) => l.filter((p) => p.link).map(parcaLink);
 
+  // Panelin en üstündeki listeyle aynı bilgi. Liste gelmediyse eski yol çalışır.
+  const yerli = (platform) => ({ youtube: 'y', instagram: 'i', tiktok: 't' })[platform];
+  const siraSoz = (platform) => { const s = M.yayin?.veri()?.sirada.filter((x) => !platform || x.yerler.includes(yerli(platform)))[0]; return s ? `Sıradaki video ${s.ad}: ${M.yayin.neZaman(s.zaman)}.` : 'Sırada video yok.'; };
+
   function yayin(d, platform) {
+    const y = M.yayin?.veri();
+    if (y) {
+      const c = y.yayin.filter((x) => x.yer.some((z) => z.d === 'gitti' && (!platform || z.y === yerli(platform))));
+      if (!c.length) return { metin: `Henüz ${platform ? 'orada ' : ''}bir şey yayınlamadık. ${siraSoz(platform)}` };
+      return { metin: `${c.length} videomuz yayında. En yenisi: ${c[0].ad}, ${M.yayin.neZaman(c[0].an)}. ${siraSoz(platform)}`, link: c[0].yer.filter((z) => z.d === 'gitti' && z.link && (!platform || z.y === yerli(platform))).map((z) => ({ ad: `${c[0].ad}, ${M.yayin.yerAdi[z.y]}`, url: z.link })) };
+    }
     const l = d.videolar.filter((v) => ciktiMi(v) && (!platform || v.link[platform])).reverse();
     const s = siradakiVideo(d);
     const sonra = s ? ` Sıradaki video ${M.gun(s.tarih)} için planlandı.` : '';
@@ -33,7 +43,7 @@
   function sirada(d) {
     const a = siradakiAjan(d), v = siradakiVideo(d), s = [];
     if (a) s.push(`Sırada ${a.ad} var, ${M.an(a.sonraki)}.`);
-    if (v) s.push(`Sıradaki video ${M.gun(v.tarih)} için planlandı.`);
+    if (M.yayin?.veri()) s.push(siraSoz()); else if (v) s.push(`Sıradaki video ${M.gun(v.tarih)} için planlandı.`);
     return { metin: s.join(' ') || 'Şu an planlanmış bir iş görünmüyor.' };
   }
 
@@ -43,7 +53,7 @@
     s.push(c.length ? `${say(c.map((a) => a.ad))} şu an çalışıyor.` : `Şu an çalışan ajan yok, ${say2(['bekliyor', 'tamam']).length} ajan hazır bekliyor.`);
     if (h.length) s.push(`${say(h.map((a) => a.ad))} takıldı, bakılması gerekiyor.`);
     if (P.length) s.push(`${P.length} parçamız Spotify'da, en yenisi ${P[0].ad}.`);
-    const n = d.videolar.filter(ciktiMi).length;
+    const n = (M.yayin?.veri()?.yayin || d.videolar.filter(ciktiMi)).length;
     s.push(n ? `${n} video yayında.` : 'Henüz video yayınlamadık.');
     return { metin: `${s.join(' ')} ${sirada(d).metin}` };
   }

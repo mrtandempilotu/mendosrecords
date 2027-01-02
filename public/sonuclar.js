@@ -71,7 +71,7 @@
   const ekran = (icerde) => {
     $('yukleniyor').hidden = true; $('kapi').hidden = icerde; $('panel').hidden = !icerde;
     hatirla.set(icerde);
-    if (!icerde) { icerik = ''; $('sonuc-liste').replaceChildren(); M.analizSil(); M.toplantilar(null); M.panel.sil(); M.anahtar(''); }
+    if (!icerde) { icerik = ''; $('sonuc-liste').replaceChildren(); M.analizSil(); M.toplantilar(null); M.panel.sil(); M.yayin.sil(); M.anahtar(''); }
   };
   // Panel zaten açıksa eski bilgiyle açık kalır.
   const sorun = (m) => { if (!$('panel').hidden) return; $('yukleniyor').hidden = true; $('kapi').hidden = false; $('giris-not').textContent = m; };
@@ -81,7 +81,7 @@
       if (r.ok) {
         const d = await r.json(), yeni = JSON.stringify(d); zaman = Date.now();
         if (yeni !== icerik) { icerik = yeni; goster(d); M.analiz(d.analiz, d.rakipler); M.toplantilar(d.toplantilar); }
-        if ($('panel').hidden) { ekran(true); M.panel.ac(); M.gonder(); }
+        if ($('panel').hidden) { ekran(true); M.panel.ac(); M.yayin.ac(); M.gonder(); }
         return true;
       }
       if (r.status === 401) ekran(false);

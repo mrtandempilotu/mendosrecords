@@ -1,7 +1,6 @@
-// Ortak paneli: yayınlar, yapılan işler. Bütün bilgi girişten sonra /api/durum'dan gelir.
+// Ortak paneli: yapılan işler. Yayınlar yayin.js'te. Bütün bilgi girişten sonra /api/durum'dan gelir.
 {
-  const M = globalThis.MENDOS, { $, el, an, gunAy, gunAdi, tarihten, sayi, cek, site: SITE } = M;
-  const YAYIN = { yayinda: 'Yayında', kismen: 'Bazı hesaplarda yayında', onayli: 'Hazır, gününü bekliyor', onay: 'Onay bekliyor', eksik: 'Hazırlanıyor' };
+  const M = globalThis.MENDOS, { $, el, an, gunAy, tarihten, cek } = M;
 
   let veri = null, hepsi = false;
 
@@ -19,28 +18,6 @@
     yasYaz();
 
     document.documentElement.classList.toggle('calisan-var', d.ajanlar.some((a) => a.durum === 'calisiyor'));
-
-    const cikti = (v) => v.durum === 'yayinda' || v.durum === 'kismen';
-    const v = d.videolar.filter(cikti).reverse(), plan = d.videolar.filter((x) => !cikti(x));
-    $('yayin-ozet').textContent = v.length ? `${v.length} video yayında.`
-      : `Henüz bir şey yayınlanmadı.${plan.length ? ` İlk video ${gunAy(tarihten(plan[0].tarih))} için planlandı.` : ''}`;
-    $('plan').hidden = !plan.length;
-    $('plan-liste').replaceChildren(...plan.map((x) => el('li', '', el('strong', '', `${gunAy(tarihten(x.tarih))} ${gunAdi(tarihten(x.tarih))}`), el('span', 'ne', YAYIN[x.durum] || x.durum))));
-    $('yayin-liste').replaceChildren(...v.map((x) => {
-      const s = Object.entries(x.sayi || {}), topla = (k) => s.reduce((t, [, r]) => t + (r[k] || 0), 0);
-      return el('li', 'cikti',
-        el('p', 'alt', `${gunAy(tarihten(x.tarih))} ${gunAdi(tarihten(x.tarih))}, ${x.saat}`),
-        el('h3', '', x.ad),
-        x.parca ? el('p', 'ne', `Parça: ${x.parca}`) : null,
-        x.metin ? el('p', 'metin', x.metin) : null,
-        el('p', 'durum', YAYIN[x.durum] || x.durum),
-        s.length ? el('p', 'ne', `${sayi(topla('izlenme'))} izlenme, ${sayi(topla('paylasim'))} paylaşım, ${sayi(topla('kaydetme'))} kaydetme`) : null,
-        Object.keys(x.link).length ? el('div', 'linkler', ...Object.entries(x.link).filter(([, u]) => /^https:\/\//.test(u)).map(([p, u]) => {
-          const a = el('a', '', `${SITE[p] || p}'da aç`.replace("TikTok'da", "TikTok'ta"));
-          a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          return a;
-        })) : null);
-    }));
 
     const isler = hepsi ? d.isler : d.isler.slice(0, 12);
     $('is-liste').replaceChildren(...(isler.length ? isler.map((x) => {
@@ -64,5 +41,5 @@
   setInterval(() => { if (acik()) yenile(); }, 5 * 60e3);
 
   M.veri = () => veri;
-  M.panel = { ac: yenile, sil: () => { veri = null; for (const x of ['yayin-liste', 'plan-liste', 'is-liste', 'guncel', 'yayin-ozet']) $(x).replaceChildren(); } };
+  M.panel = { ac: yenile, sil: () => { veri = null; for (const x of ['is-liste', 'guncel']) $(x).replaceChildren(); } };
 }

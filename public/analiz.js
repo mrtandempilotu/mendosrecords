@@ -69,10 +69,16 @@
   }
   const acilir = (ad, ic, acik) => { const d = el('details', 'rapor', el('summary', '', ad), ic); d.open = Boolean(acik); return d; };
 
+  // En üstteki listede her videonun sayıları buradan okunur: bağlantıdaki numara -> okunan sayılar
+  const gonderiSayi = () => new Map(['ig', 'yt', 'tt'].flatMap((k) => (veri?.[k]?.son || []).map((x) => [M.yayin.kimlik(x.link), x])));
+
   function bolum(b, d) {
     const o = sayilar(b, d), adres = b.link?.(d), eskidi = d.zaman && Date.now() - new Date(d.zaman) > (b.bayat || 6) * 36e5;
     const kart = el('article', 'analiz-kart', logolu(b.logo, adres ? dis(adres, b.ad) : b.ad));
     if (b.k === 'tt') kart.id = 'tiktok';
+    // Gönderiler sayıların üstünde. YouTube'unki kapalı gelir, aynı videolar sayfanın en üstünde var.
+    if (d.son?.length) kart.append(acilir('Gönderiler', el('ul', 'bulunan', ...d.son.map((x) => el('li', 'kapakli', b.k === 'yt' ? kapak(ytKapak(x.link), true) : kapak(igKapak(x.kapak)), el('div', '', el('h4', '', dis(x.link, x.ad || 'Gönderi')),
+      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`), ...(b.k === 'tt' && x.izlenme === undefined ? ['sayısı henüz gelmedi'] : [])].join(', ')))))), b.k !== 'yt'));
     const cizim = el('div'), ciz = () => cizim.replaceChildren(grafik(o.find((x) => x.k === secili[b.k])));
     kart.append(el('div', 'olculer', ...o.map((x) => {
       const t = el('button', '', el('span', '', x.ad), el('strong', '', say(x.buyuk)), el('small', '', x.alt));
@@ -87,8 +93,6 @@
     if (b.k === 'tt') kart.append(el('p', 'ne', `Sayılar, paylaştığımız ${say(d.video)} videonun toplamıdır ve günde bir yenilenir.${d.guncel ? ` Son yenilenme: ${an(d.guncel)}.` : ''} Takipçi sayısı bu bağlantıdan gelmiyor.`));
     if (d.sorun) kart.append(el('p', 'uyari', 'Instagram erişim sayılarını şu an vermiyor.'));
     if (eskidi) kart.append(el('p', 'uyari', `Bu sayılar yenilenemiyor. Son okuma: ${an(d.zaman)}.`));
-    if (d.son?.length) kart.append(acilir('Gönderiler', el('ul', 'bulunan', ...d.son.map((x) => el('li', 'kapakli', b.k === 'yt' ? kapak(ytKapak(x.link), true) : kapak(igKapak(x.kapak)), el('div', '', el('h4', '', dis(x.link, x.ad || 'Gönderi')),
-      el('p', 'ne', [gun(x.tarih), ...[['izlenme', 'izlenme'], ['erisim', 'kişi'], ['begeni', 'beğeni'], ['yorum', 'yorum'], ['paylasim', 'paylaşım'], ['kaydetme', 'kaydetme']].filter(([k]) => x[k] !== undefined && x[k] !== null).map(([k, ad]) => `${say(x[k])} ${ad}`), ...(b.k === 'tt' && x.izlenme === undefined ? ['sayısı henüz gelmedi'] : [])].join(', ')))))), true));
     if (d.kelime?.length) kart.append(acilir('Aranan kelimeler', tablo(['Kelime', 'Görünme', 'Tıklama'], d.kelime.map((x) => [x.ad, say(x.gorunme), say(x.tik)]))));
     kart.append(acilir('Gün gün sayılar', tablo(['Gün', ...o.map((x) => x.ad)], gunler(donem).map((t, i) => [gun(t), ...o.map((x) => say(x.dizi[i][1]))]).reverse())));
     return kart;
@@ -141,6 +145,7 @@
     kok.replaceChildren(secim, ...BOLUM.filter((b) => veri[b.k] || b.k === 'tt').map((b) => veri[b.k] ? bolum(b, veri[b.k]) : tiktokYok()), ...(veri.parca?.liste?.length ? [parcalar(veri.parca)] : []), ...(rakip ? [rakipler(rakip)] : []),
       el('p', 'ne', `Sayılar iki saatte bir Instagram, YouTube ve Google’dan okunur. Instagram ve Google son iki günü sonradan tamamlayabilir. ${veri.tt ? 'TikTok sayıları Buffer üzerinden gelir. Spotify' : 'TikTok ve Spotify'} henüz bağlı değil.`));
   }
-  M.analiz = (d, r) => { veri = d || null; rakip = r || null; const ilk = !document.getElementById('tiktok'); ciz(); if (ilk && location.hash === '#tiktok') requestAnimationFrame(() => document.getElementById('tiktok')?.scrollIntoView()); };   // panel bu işten hemen sonra görünür olur
+  M.kapak = kapak; M.gonderiSayi = gonderiSayi;
+  M.analiz = (d, r) => { veri = d || null; rakip = r || null; const ilk = !document.getElementById('tiktok'); ciz(); M.yayin.ciz(); if (ilk && location.hash === '#tiktok') requestAnimationFrame(() => document.getElementById('tiktok')?.scrollIntoView()); };   // panel bu işten hemen sonra görünür olur
   M.analizSil = () => { veri = rakip = null; kok.replaceChildren(); };
 }

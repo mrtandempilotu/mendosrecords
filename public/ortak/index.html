@@ -30,10 +30,11 @@
     <a id="ust-giris" href="/">Siteye dön</a>
     <h1>Ortak paneli</h1>
     <p id="guncel" role="status"></p>
-    <nav><a href="#analiz">Analiz</a><a id="gonder-link" href="#gonder" hidden>Video yükle</a><a id="youtube-link" target="_blank" rel="noopener" hidden>YouTube</a><a id="instagram-link" target="_blank" rel="noopener" hidden>Instagram</a><a href="#tiktok">TikTok</a><a href="#yayinlar">Yayınlar</a><a href="#isler">Yapılan işler</a><a href="#toplantilar">Toplantılar</a><a href="#sonuclar">Sonuçlar</a></nav>
     <div id="dalga" aria-hidden="true"><svg viewBox="0 0 2400 100" preserveAspectRatio="none"></svg></div>
   </header>
+  <nav id="menu" aria-label="Bölümler"><a href="#yayinlar">Yayınlar</a><a id="youtube-link" target="_blank" rel="noopener" hidden>YouTube</a><a id="instagram-link" target="_blank" rel="noopener" hidden>Instagram</a><a id="tiktok-link" href="#tiktok">TikTok</a><a id="gonder-link" href="#gonder" hidden>Video yükle</a><a href="#analiz">Analiz</a><a href="#isler">Yapılan işler</a><a href="#toplantilar">Toplantılar</a><a href="#sonuclar">Sonuçlar</a></nav>
   <main>
+    <section id="yayinlar"><h2>Yayınlar</h2><div id="yayin-ic"></div></section>
     <section id="analiz"><h2>Analiz</h2><div id="analiz-ic"></div></section>
     <section id="gonder" hidden><h2>Video yükle</h2>
       <p id="gonder-uzun" hidden><a class="uzun" target="_blank" rel="noopener">Video yükle</a><small>Video, kapak resmi, parçanın adı, kim çalıyor, tarz: hepsi tek sayfada. Kısa da olur uzun da. Kesilirse kaldığı yerden devam eder.</small></p>
@@ -52,7 +53,6 @@
         <button>Kaydet</button>
         <p id="anahtar-not" role="status">Anahtar telefonunda şifrelenir, yalnızca Hermes sunucusu açabilir. Bu sitede okunur halde durmaz.</p>
       </form></section>
-    <section id="yayinlar"><h2>Yayınlar</h2><p id="yayin-ozet"></p><ul id="yayin-liste"></ul><div id="plan"><h3>Sıradaki videolar</h3><ol id="plan-liste"></ol></div></section>
     <section id="isler"><h2>Yapılan işler</h2><ul id="is-liste"></ul><button id="daha" type="button" hidden>Daha eskileri göster</button></section>
     <section id="toplantilar"><h2>Toplantılar ve kararlar</h2><div id="toplanti-ic"></div></section>
     <section id="sonuclar"><h2>Sonuçlar</h2><div id="sonuc-liste"></div><button id="cikis" type="button">Çıkış yap</button></section>
@@ -70,6 +70,7 @@
 <noscript>Panelin çalışması için JavaScript açık olmalı.</noscript>
 <script src="/temel.js"></script>
 <script src="/panel.js"></script>
+<script src="/yayin.js"></script>
 <script src="/analiz.js"></script>
 <script src="/gonder.js"></script>
 <script src="/anahtar.js"></script>
