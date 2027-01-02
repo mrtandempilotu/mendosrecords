@@ -102,7 +102,7 @@ h3{font-size:19px;font-weight:700;line-height:1.25}
 :is(#parca-liste,.parca-liste) a:is(:hover,:focus-visible) .disk{transform:translateX(27%) rotate(140deg)}
 .cikis{font-size:15px;color:var(--sis)}.yeni{color:var(--cue);font-weight:700}
 .dinle{display:flex;align-items:center;min-height:44px;font-weight:650;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-#yayin-ic>h3{font-size:24px;font-weight:800;margin:0 0 6px}#yayin-ic>*+h3{margin-top:28px}#yayin-ic>.uyari{margin:0 0 16px}
+#yayin-ic h3{font-size:24px;font-weight:800;margin:0 0 6px}.iki{display:grid;gap:28px 48px}@media(min-width:900px){.iki{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}.sira .videolar{grid-template-columns:minmax(0,1fr)}.sira .vakit{font-size:18px}}#yayin-ic>.uyari{margin:0 0 16px}
 .videolar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
 .videolar>li{border-top:1px solid var(--cizgi);padding:14px 0;overflow-wrap:anywhere}.videolar h4{margin:0;font-size:18px;font-weight:700;line-height:1.35}.videolar a{text-underline-offset:4px}
 .videolar .vakit{font-weight:700;color:var(--cue)}.videolar .uyari{margin:0}

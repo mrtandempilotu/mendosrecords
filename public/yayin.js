@@ -1,4 +1,4 @@
-// Panelin en üstü: önce çıkan bütün videolar, altında yayın sırası.
+// Panelin en üstü: solda çıkan bütün videolar, sağda yayın sırası. Dar ekranda alt alta.
 // Bilgi yalnızca girişten sonra gelir. Hiçbir düğme video göndermez, yalnızca yazı ve bağlantı vardır.
 {
   const M = globalThis.MENDOS, { $, el, link, an, gunAy, gunAdi, saat, tarihten } = M;
@@ -56,8 +56,9 @@
       const eski = veri.bayat || Date.now() - Date.parse(veri.blok) > 13 * 36e5;
       kok.replaceChildren(...[eski && el('p', 'uyari', `Bu liste yenilenemiyor, son bilgi: ${an(veri.blok)}.`),
         veri.bozuk > 0 && el('p', 'uyari', `${veri.bozuk} videonun kaydı okunamadı, liste eksik olabilir.`),
-        el('h3', '', 'Gönderiler'), ...(yayin.length ? [ul, dugme] : [el('p', 'ne', 'Henüz bir şey yayınlanmadı.')]),
-        el('h3', '', 'Yayın sırası'), sirada.length ? liste(sirada, bekleyen) : el('p', 'ne', 'Sırada video yok. ', yukle())].filter(Boolean));
+        el('div', 'iki',
+          el('div', '', el('h3', '', 'Gönderiler'), ...(yayin.length ? [ul, dugme] : [el('p', 'ne', 'Henüz bir şey yayınlanmadı.')])),
+          el('div', 'sira', el('h3', '', 'Yayın sırası'), sirada.length ? liste(sirada, bekleyen) : el('p', 'ne', 'Sırada video yok. ', yukle())))].filter(Boolean));
       kisalt();
     }
   }
